@@ -1,6 +1,6 @@
 <?php
 /*
-  $Id: account_history_info.php,v 1.98 2003/06/05 23:23:52 hpdl Exp $
+  $Id: account_history_info.php,v 1.99 2003/06/09 22:35:32 hpdl Exp $
 
   osCommerce, Open Source E-Commerce Solutions
   http://www.oscommerce.com
