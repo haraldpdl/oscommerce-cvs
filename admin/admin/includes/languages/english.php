@@ -1,7 +1,7 @@
 <?
 /*
-English Text for The Exchange Project Administration Tool Preview Release 2.0
-Last Update: 02/12/2000
+English Text for The Exchange Project Administration Tool Preview Release 1.1
+Last Update: 12/06/2000
 Author(s): Harald Ponce de Leon (hpdl@theexchangeproject.org)
 */
 
@@ -20,7 +20,7 @@ define('CURRENCY_BEFORE', '$'); // currency character(s) before value
 define('CURRENCY_AFTER', ''); // currency character(s) after value
 define('CURRENCY_DECIMAL', '.'); // currency decimal point character
 define('CURRENCY_THOUSANDS', ','); // currency thousands separator character
-define('CURRENCY_VALUE', 1); // currency value to whats stored in the database(products_price).. this will be set to Euro (not USD)..
+define('CURRENCY_VALUE', 0.9551); // currency value to whats stored in the database(products_price).. this will be set to Euro (not USD)..
 // for example:
 // products_price = 30.00 (in Euro)
 // currency_value = 0.9551 (US to Euro)
@@ -42,17 +42,13 @@ define('FEMALE', 'Female');
 // text for date of birth example
 define('DOB_FORMAT_STRING', 'dd/mm/yyyy');
 
-// categories box text in all boxes
-define('BOX_HEADING_SEARCH', 'Quick Find');
-
-// configuration box text in includes/boxes/configuration.php
-define('BOX_HEADING_CONFIGURATION', 'Configuration');
-
 // categories box text in includes/boxes/catalog.php
 define('BOX_HEADING_CATALOG', 'Catalog');
-define('BOX_CATALOG_CATEGORIES_PRODUCTS', 'Categories / Products');
-define('BOX_CATALOG_CATEGORIES_PRODUCTS_ATTRIBUTES', 'Products Attributes');
+define('BOX_CATALOG_CATEGORIES', 'Categories');
+define('BOX_CATALOG_INDEXES', 'Indexes');
+define('BOX_CATALOG_SUBCATEGORIES', 'Subcategories');
 define('BOX_CATALOG_MANUFACTURERS', 'Manufacturers');
+define('BOX_CATALOG_PRODUCTS', 'Products');
 define('BOX_CATALOG_REVIEWS', 'Reviews');
 define('BOX_CATALOG_SPECIALS', 'Specials');
 define('BOX_CATALOG_PRODUCTS_EXPECTED', 'Products Expected');
@@ -61,12 +57,6 @@ define('BOX_CATALOG_PRODUCTS_EXPECTED', 'Products Expected');
 define('BOX_HEADING_CUSTOMERS', 'Customers');
 define('BOX_CUSTOMERS_CUSTOMERS', 'Customers');
 define('BOX_CUSTOMERS_ORDERS', 'Orders');
-
-// taxes box text in includes/boxes/taxes.php
-define('BOX_HEADING_LOCATION_AND_TAXES', 'Locations / Taxes');
-define('BOX_TAXES_ZONES', 'Zones');
-define('BOX_TAXES_TAX_CLASSES', 'Tax Classes');
-define('BOX_TAXES_TAX_RATES', 'Tax Rates');
 
 // whats_new box text in includes/boxes/statistics.php
 define('BOX_HEADING_STATISTICS', 'Statistics');
@@ -85,10 +75,13 @@ define('JS_SORT_ORDER', '* A numeric sort order is needed for the new category\n
 define('JS_CATEGORIES_IMAGE', '* An image is required for the new category\n');
 define('JS_CATEGORY_DELETE_CONFIRM', '*** WARNING ***\n\nDo you really want to remove this category AND all products linked to it?');
 
-define('JS_OPTIONS_OPTION_NAME', '* The new option needs a name\n');
-define('JS_OPTIONS_VALUE_NAME', '* The new option value needs a name\n');
-define('JS_OPTIONS_VALUE_PRICE', '* The new product atribute needs a price value\n');
-define('JS_OPTIONS_VALUE_PRICE_PREFIX', '* The new product atribute needs a price prefix\n');
+define('JS_SUBCATEGORIES_NAME', '* The new subcategory needs a name\n');
+define('JS_SUBCATEGORIES_IMAGE', '* The new subcategory needs an image\n');
+define('JS_SUBCATEGORIES_DELETE_CONFIRM', '*** WARNING ***\n\nDo you really want to remove this subcategory AND all products linked to it?');
+
+define('JS_INDEX_NAME', '* The new index needs a name\n');
+define('JS_INDEX_SORT_ORDER', '* The new index needs a sort order number\n');
+define('JS_INDEX_SQL_SELECT', '* The new index needs a sql_select value\n');
 
 define('JS_MANUFACTURERS_NAME', '* The new manufacturer needs a name\n');
 define('JS_MANUFACTURERS_LOCATION', '* The new manufacturer needs a location value (0=left, 1=right)\n');
@@ -98,7 +91,6 @@ define('JS_MANUFACTURERS_DELETE_CONFIRM', '*** WARNING ***\n\nDo you really want
 define('JS_PRODUCTS_NAME', '* The new product needs a name\n');
 define('JS_PRODUCTS_DESCRIPTION', '* The new product needs a description\n');
 define('JS_PRODUCTS_PRICE', '* The new product needs a price value\n');
-define('JS_PRODUCTS_WEIGHT', '* The new product needs a weight value\n');
 define('JS_PRODUCTS_QUANTITY', '* The new product needs a quantity value\n');
 define('JS_PRODUCTS_MODEL', '* The new product needs a model value\n');
 define('JS_PRODUCTS_IMAGE', '* The new product needs an image value\n');
@@ -116,14 +108,9 @@ define('JS_EMAIL_ADDRESS', '* The \'E-Mail Address\' entry must have atleast ' .
 define('JS_ADDRESS', '* The \'Street Address\' entry must have atleast ' . ENTRY_STREET_ADDRESS_MIN_LENGTH . ' characters.\n');
 define('JS_POST_CODE', '* The \'Post Code\' entry must have atleast ' . ENTRY_POSTCODE_MIN_LENGTH . ' characters.\n');
 define('JS_CITY', '* The \'City\' entry must have atleast ' . ENTRY_CITY_MIN_LENGTH . ' characters.\n');
-define('JS_STATE', '* The \'State\' entry is must be selected.\n');
-define('JS_STATE_SELECT', '-- Select Above --');
-define('JS_ZONE', '* The \'State\' entry must be selected from the list for this country.');
-define('JS_COUNTRY', '* The \'Country\' value must be chosen.\n');
+define('JS_COUNTRY', '* The \'Country\' entry must have atleast ' . ENTRY_COUNTRY_MIN_LENGTH . ' characters.\n');
 define('JS_TELEPHONE', '* The \'Telephone Number\' entry must have atleast ' . ENTRY_TELEPHONE_MIN_LENGTH . ' characters.\n');
 define('JS_PASSWORD', '* The \'Password\' amd \'Confirmation\' entries must match amd have atleast ' . ENTRY_PASSWORD_MIN_LENGTH . ' characters.\n');
-
-define('JS_ORDER_DOES_NOT_EXIST', 'Order Number ' . $HTTP_GET_VARS['error'] . ' does not exist!');
 
 define('CATEGORY_PERSONAL', '<b>[ Personal ]</b>');
 define('CATEGORY_ADDRESS', '<b>[ Address ]</b>');
@@ -166,47 +153,10 @@ define('PASSWORD_HIDDEN', '--HIDDEN--');
 define('IMAGE_BACK', 'Back');
 define('IMAGE_CANCEL', 'Cancel');
 define('IMAGE_CONFIRM', 'Confirm');
-define('IMAGE_COPY', 'Copy');
-define('IMAGE_COPY_TO', 'Copy To');
 define('IMAGE_DELETE', 'Delete');
-define('IMAGE_EDIT', 'Edit');
+define('IMAGE_GREEN_DOT', 'Green Dot');
 define('IMAGE_INSERT', 'Insert');
 define('IMAGE_MODIFY', 'Modify');
-define('IMAGE_MOVE', 'Move');
-define('IMAGE_NEW_CATEGORY', 'New Category');
-define('IMAGE_NEW_PRODUCT', 'New Product');
-define('IMAGE_NEW_TAX_CLASS', 'New Tax Class');
-define('IMAGE_NEW_ZONE', 'New Zone');
-define('IMAGE_PREVIEW', 'Preview');
-define('IMAGE_SAVE', 'Save');
-define('IMAGE_SEARCH', 'Search');
-define('IMAGE_SELECT', 'Select');
+define('IMAGE_RED_DOT', 'Red Dot');
 define('IMAGE_UPDATE', 'Update');
-
-define('IMAGE_ICON_INFO', 'Info');
-
-// constants for use in tep_prev_next_display function
-define('TEXT_RESULT_PAGE', 'Result Pages:');
-define('TEXT_DISPLAY_NUMBER_OF_REVIEWS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> product reviews)');
-define('TEXT_DISPLAY_NUMBER_OF_MANUFACTURERS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> manufacturers)');
-define('TEXT_DISPLAY_NUMBER_OF_SPECIALS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> products on special)');
-define('TEXT_DISPLAY_NUMBER_OF_PRODUCTS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> products)');
-define('TEXT_DISPLAY_NUMBER_OF_PRODUCTS_EXPECTED', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> products expected)');
-define('TEXT_DISPLAY_NUMBER_OF_CUSTOMERS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> customers)');
-define('TEXT_DISPLAY_NUMBER_OF_ORDERS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> orders)');
-define('TEXT_DISPLAY_NUMBER_OF_TAX_CLASSES', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> tax classes)');
-define('TEXT_DISPLAY_NUMBER_OF_TAX_RATES', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> tax rates)');
-define('TEXT_DISPLAY_NUMBER_OF_ZONES', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> zones)');
-
-define('PREVNEXT_TITLE_FIRST_PAGE', 'First Page');
-define('PREVNEXT_TITLE_PREVIOUS_PAGE', 'Previous Page');
-define('PREVNEXT_TITLE_NEXT_PAGE', 'Next Page');
-define('PREVNEXT_TITLE_LAST_PAGE', 'Last Page');
-define('PREVNEXT_TITLE_PAGE_NO', 'Page %d');
-define('PREVNEXT_TITLE_PREV_SET_OF_NO_PAGE', 'Previous Set of %d Pages');
-define('PREVNEXT_TITLE_NEXT_SET_OF_NO_PAGE', 'Next Set of %d Pages');
-define('PREVNEXT_BUTTON_FIRST', '&lt;&lt;FIRST');
-define('PREVNEXT_BUTTON_PREV', '[&lt;&lt; Prev]');
-define('PREVNEXT_BUTTON_NEXT', '[Next &gt;&gt;]');
-define('PREVNEXT_BUTTON_LAST', 'LAST&gt;&gt;');
 ?>

@@ -3,7 +3,7 @@
 <? $location = ''; ?>
 <html>
 <head>
-<title><? echo TITLE; ?></title>
+<title><?=TITLE;?></title>
 <link rel="stylesheet" type="text/css" href="includes/stylesheet.css">
 </head>
 <body marginwidth="0" marginheight="0" topmargin="0" bottommargin="0" leftmargin="0" rightmargin="0" bgcolor="#FFFFFF">
@@ -14,7 +14,7 @@
 <!-- body //-->
 <table border="0" width="100%" cellspacing="5" cellpadding="5">
   <tr>
-    <td width="<? echo BOX_WIDTH; ?>" valign="top"><table border="0" width="<? echo BOX_WIDTH; ?>" cellspacing="0" cellpadding="0">
+    <td width="<?=BOX_WIDTH;?>" valign="top"><table border="0" width="<?=BOX_WIDTH;?>" cellspacing="0" cellpadding="0">
       <tr>
         <td width="100%"><table border="0" width="100%" cellspacing="0" cellpadding="2">
 <!-- left_navigation //-->
@@ -24,26 +24,35 @@
       </tr>
     </table></td>
 <!-- body_text //-->
+<?
+  if (@$HTTP_GET_VARS['category_id']) {
+    $category_id = $HTTP_GET_VARS['category_id'];
+  } else {
+    $category = tep_db_query("select subcategories_to_category.category_top_id from subcategories_to_category, products_to_subcategories where products_to_subcategories.products_id = '" . $HTTP_GET_VARS['products_id'] . "' and products_to_subcategories.subcategories_id = subcategories_to_category.subcategories_id");
+    $category_values = tep_db_fetch_array($category);
+    $category_id = $category_values['category_top_id'];
+  }
+?>
     <td width="100%" valign="top"><table border="0" width="100%" cellspacing="0" cellpadding="0">
       <tr>
         <td width="100%"><table border="0" width="100%" cellspacing="0" cellpadding="2" class="boxborder">
           <tr>
-            <td bgcolor="<? echo TOP_BAR_BACKGROUND_COLOR; ?>" width="100%" nowrap><font face="<? echo TOP_BAR_FONT_FACE; ?>" size="<? echo TOP_BAR_FONT_SIZE; ?>" color="<? echo TOP_BAR_FONT_COLOR; ?>">&nbsp;<? echo TOP_BAR_TITLE; ?>&nbsp;</font></td>
+            <td bgcolor="<?=TOP_BAR_BACKGROUND_COLOR;?>" width="100%" nowrap><font face="<?=TOP_BAR_FONT_FACE;?>" size="<?=TOP_BAR_FONT_SIZE;?>" color="<?=TOP_BAR_FONT_COLOR;?>">&nbsp;<?=TOP_BAR_TITLE;?>&nbsp;</font></td>
           </tr>
         </table></td>
       </tr>
 <?
-  $product_info = tep_db_query("select m.manufacturers_name, m.manufacturers_image, p.products_id, p.products_name, p.products_description, p.products_model, p.products_quantity, p.products_image, p.products_url, p.products_price, p.products_date_added from manufacturers m, products_to_manufacturers p2m, products p where p.products_id = '" . $HTTP_GET_VARS['products_id'] . "' and p2m.products_id = p.products_id and p2m.manufacturers_id = m.manufacturers_id");
+  $product_info = tep_db_query("select manufacturers.manufacturers_name, manufacturers.manufacturers_location, manufacturers.manufacturers_image, products.products_id, products.products_name, products.products_description, products.products_model, products.products_quantity, products.products_image, products.products_url, products.products_price, products.products_date_added from manufacturers, products_to_manufacturers, products where products.products_id = '" . $HTTP_GET_VARS['products_id'] . "' and products_to_manufacturers.products_id = '" . $HTTP_GET_VARS['products_id'] . "' and products_to_manufacturers.manufacturers_id = manufacturers.manufacturers_id");
   if (!tep_db_num_rows($product_info)) { // product not found in database
 ?>
       <tr>
-        <td nowrap><br><font face="<? echo TEXT_FONT_FACE; ?>" size="<? echo TEXT_FONT_SIZE; ?>" color="<? echo TEXT_FONT_COLOR; ?>">&nbsp;<? echo TEXT_PRODUCT_NOT_FOUND; ?>&nbsp;</font></td>
+        <td nowrap><br><font face="<?=TEXT_FONT_FACE;?>" size="<?=TEXT_FONT_SIZE;?>" color="<?=TEXT_FONT_COLOR;?>">&nbsp;<?=TEXT_PRODUCT_NOT_FOUND;?>&nbsp;</font></td>
       </tr>
       <tr>
-        <td><br><? echo tep_black_line(); ?></td>
+        <td><br><?=tep_black_line();?></td>
       </tr>
       <tr>
-        <td align="right" nowrap><br><a href="<? echo tep_href_link(FILENAME_DEFAULT, '', 'NONSSL'); ?>"><? echo tep_image(DIR_IMAGES . 'button_main_menu.gif', '112', '24', '0', IMAGE_MAIN_MENU); ?></a></td>
+        <td align="right" nowrap><br><a href="<?=tep_href_link(FILENAME_DEFAULT, '', 'NONSSL');?>"><?=tep_image(DIR_IMAGES . 'button_main_menu.gif', '112', '24', '0', IMAGE_MAIN_MENU);?></a></td>
       </tr>
 <?
   } else {
@@ -57,106 +66,88 @@
       $check_special_values = tep_db_fetch_array($check_special);
       $new_price = $check_special_values['specials_new_products_price'];
     }
+    $products_name = tep_products_name($product_info_values['manufacturers_location'], $product_info_values['manufacturers_name'], $product_info_values['products_name']);
     if ($new_price) {
-      $products_price = '<s>' . tep_currency_format($product_info_values['products_price']) . '</s>&nbsp;&nbsp;<font color="' . SPECIALS_PRICE_COLOR . '">' . tep_currency_format($new_price) . '</font>';
+      $products_price = '<s>$' . $product_info_values['products_price'] . '</s>&nbsp;&nbsp;<font color="' . SPECIALS_PRICE_COLOR . '">$' . $new_price . '</font>';
     } else {
-       $products_price = tep_currency_format($product_info_values['products_price']);
+       $products_price = ' $' . $product_info_values['products_price'];
     }
-	$products_attributes = tep_db_query("select popt.products_options_name from products_options popt, products_attributes patrib where patrib.products_id='" . $HTTP_GET_VARS['products_id'] . "' and patrib.options_id = popt.products_options_id");
-	if (tep_db_num_rows($products_attributes)) {
-	$products_attributes = '1';
-    } else {
-	$products_attributes = '0';
-	}
 ?>
       <tr>
         <td width="100%"><table border="0" width="100%" cellspacing="0" cellpadding="2">
           <tr>
-            <td nowrap><font face="<? echo HEADING_FONT_FACE; ?>" size="<? echo HEADING_FONT_SIZE; ?>" color="<? echo HEADING_FONT_COLOR; ?>">&nbsp;<? echo $product_info_values['products_name'] . ' @ ' . $products_price; ?>&nbsp;</font></td>
-            <td align="right" nowrap>&nbsp;<? echo tep_image($product_info_values['manufacturers_image'], HEADING_IMAGE_WIDTH, HEADING_IMAGE_HEIGHT, '0', $product_info_values['manufacturers_name']); ?>&nbsp;</td>
+            <td nowrap><font face="<?=HEADING_FONT_FACE;?>" size="<?=HEADING_FONT_SIZE;?>" color="<?=HEADING_FONT_COLOR;?>">&nbsp;<?=$products_name . ' @ ' . $products_price; ?>&nbsp;</font></td>
+            <td align="right" nowrap>&nbsp;<?=tep_image($product_info_values['manufacturers_image'], HEADING_IMAGE_WIDTH, HEADING_IMAGE_HEIGHT, '0', $product_info_values['manufacturers_name']);?>&nbsp;</td>
           </tr>
-<?
-    if (PRODUCT_LIST_MODEL) {
-      echo '<tr><td nowrap><font face="' . HEADING_FONT_FACE . '" size="' . HEADING_FONT_SIZE . '" color="' . HEADING_FONT_COLOR . '">&nbsp;' . $product_info_values['products_model'] . '&nbsp;</font></td>';
-    }
-?>
         </table></td>
       </tr>
       <tr>
-        <td><? echo tep_black_line(); ?></td>
-      </tr></table>
-<?
-    if ($cart->get_quantity($HTTP_GET_VARS['products_id']) > 0) {
-      $product_exists_in_cart = '1';
-      $product_quantity_in_cart = $cart->get_quantity($HTTP_GET_VARS['products_id']);
-    } else {
-      $product_exists_in_cart = '0';
-    }
-
-// lets retrieve all $HTTP_GET_VARS keys and values..
-    $get_params = '';
-    $get_params_back = ''; // this one is for the back button (needs to remove the last GET parameter (products_id))
-    for(reset($HTTP_GET_VARS);$kv=each($HTTP_GET_VARS);) {
-      $get_params.=$kv[key] . '=' . $kv[value] . '&';
-      if (($kv[key] != 'products_id')&&($kv[key] != 'PHPSESSID')) {
-        $get_params_back.=$kv[key] . '=' . $kv[value] . '&';
-      }
-    }
-    $get_params = substr($get_params, 0, -1); //remove trailing &
-    $get_params_back = substr($get_params_back, 0, -1); //remove trailing &
-?>	  
-    <form name="cart_quantity" method="post" action="<? echo tep_href_link(FILENAME_SHOPPING_CART, 'action=add_update_product', 'NONSSL'); ?>">
-    <table border="0" width="100%" cellspacing="0" cellpadding="0">
+        <td><?=tep_black_line();?></td>
+      </tr>
       <tr>
-        <td><table border="0" width="100%"><tr><td><br><font face="<? echo TEXT_FONT_FACE; ?>" size="<? echo TEXT_FONT_SIZE; ?>" color="<? echo TEXT_FONT_COLOR; ?>"><? echo tep_image($product_info_values['products_image'], SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, '0' . '" align="right" hspace="5" vspace="5', $product_info_values['products_name']); ?><p><? echo $product_info_values['products_description']; ?></p>
-<?
-    if ($products_attributes == '1') {
-      $products_options_name = tep_db_query("select distinct popt.products_options_id, popt.products_options_name from products_options popt, products_attributes patrib where patrib.products_id='" . $HTTP_GET_VARS['products_id'] . "' and patrib.options_id = popt.products_options_id");
-      echo '<b>' . TEXT_PRODUCT_OPTIONS . '</b><br>';
-      echo '<table border="0" cellpading="0" cellspacing"0">';
-      while ($products_options_name_values = tep_db_fetch_array($products_options_name)) { 
-        $selected = 0;
-        $products_options = tep_db_query("select products_options_values.products_options_values_id, products_options_values.products_options_values_name, products_attributes.options_values_price, products_attributes.price_prefix from products_attributes, products_options_values where products_attributes.products_id = '" . $HTTP_GET_VARS['products_id'] . "' and products_attributes.options_id = '" . $products_options_name_values['products_options_id'] . "' and products_attributes.options_values_id = products_options_values.products_options_values_id");
-        echo '<tr><td><font face="' . TEXT_FONT_FACE . '" size="' . TEXT_FONT_SIZE . '" color="' . TEXT_FONT_COLOR . '">' . $products_options_name_values['products_options_name'] . ':&nbsp;</font></td><td>' . "\n" . '<select name ="id[' . $products_options_name_values['products_options_id'] . ']">' . "\n"; 
-        while ($products_options_values = tep_db_fetch_array($products_options)) {
-          echo "\n" . '<option name="' . $products_options_name_values['products_options_name'] . '" value="' . $products_options_values['products_options_values_id'] . '"';
-          if ( ($products_options_values['options_values_price'] == 0 && $selected == 0) || ($cart->contents[$HTTP_GET_VARS['products_id']]['attributes'][$products_options_name_values['products_options_id']] == $products_options_values['products_options_values_id'])) {
-            $selected = 1;
-            echo ' SELECTED';
-          }
-          echo '>' . $products_options_values['products_options_values_name'] . '&nbsp;(' . $products_options_values['price_prefix'] . CURRENCY_BEFORE . $products_options_values['options_values_price'] .')&nbsp</option>';
-        };
-        echo '</select></td></tr>';
-      }
-      echo '</table>';
-    }
-?>		
-		</td></tr></table></td>
+        <td wrap><br><font face="<?=TEXT_FONT_FACE;?>" size="<?=TEXT_FONT_SIZE;?>" color="<?=TEXT_FONT_COLOR;?>"><?=tep_image($product_info_values['products_image'], SMALL_IMAGE_WIDTH, SMALL_IMAGE_HEIGHT, '0' . '" align="right" hspace="5" vspace="5', $products_name);?><?=$product_info_values['products_description'];?></font></td>
       </tr>
 <?
     $reviews = tep_db_query("select count(*) as count from reviews_extra where products_id = '" . $HTTP_GET_VARS['products_id'] . "'");
     $reviews_values = tep_db_fetch_array($reviews);
 ?>
       <tr>
-        <td nowrap><br><font face="<? echo TEXT_FONT_FACE; ?>" size="<? echo TEXT_FONT_SIZE; ?>" color="<? echo TEXT_FONT_COLOR; ?>"><? echo TEXT_CURRENT_REVIEWS . ' ' . $reviews_values['count']; ?><br>&nbsp;</font></td>
+        <td nowrap><br><font face="<?=TEXT_FONT_FACE;?>" size="<?=TEXT_FONT_SIZE;?>" color="<?=TEXT_FONT_COLOR;?>"><?=TEXT_CURRENT_REVIEWS . ' ' . $reviews_values['count'];?><br>&nbsp;</font></td>
       </tr>
 <?
     if ($product_info_values['products_url']) {
 ?>
       <tr>
-        <td nowrap><font face="<? echo TEXT_FONT_FACE; ?>" size="<? echo TEXT_FONT_SIZE; ?>" color="<? echo TEXT_FONT_COLOR; ?>"><? echo sprintf(TEXT_MORE_INFORMATION, $product_info_values['products_url']); ?><br>&nbsp;</font></td>
+        <td nowrap><font face="<?=TEXT_FONT_FACE;?>" size="<?=TEXT_FONT_SIZE;?>" color="<?=TEXT_FONT_COLOR;?>"><?=sprintf(TEXT_MORE_INFORMATION, $product_info_values['products_url']);?><br>&nbsp;</font></td>
       </tr>
 <?
     }
 ?>
       <tr>
-        <td align="center" nowrap><font face="<? echo SMALL_TEXT_FONT_FACE; ?>" size="<? echo SMALL_TEXT_FONT_SIZE; ?>" color="<? echo SMALL_TEXT_FONT_COLOR; ?>"><? echo sprintf(TEXT_DATE_ADDED, $date_added); ?></font></td>
+        <td align="center" nowrap><font face="<?=SMALL_TEXT_FONT_FACE;?>" size="<?=SMALL_TEXT_FONT_SIZE;?>" color="<?=SMALL_TEXT_FONT_COLOR;?>"><?=sprintf(TEXT_DATE_ADDED, $date_added);?></font></td>
       </tr>
       <tr>
-        <td><br><? echo tep_black_line(); ?></td>
+        <td><br><?=tep_black_line();?></td>
       </tr>
+<?
+    if (tep_session_is_registered('customer_id')) {
+      $check_products = tep_db_query("select customers_basket_quantity from customers_basket where customers_id = '" . $customer_id . "' and products_id = '" . $HTTP_GET_VARS['products_id'] . "'");
+      if (tep_db_num_rows($check_products)) {
+        $check_products_values = tep_db_fetch_array($check_products);
+        $product_exists_in_cart = '1';
+        $product_quantity_in_cart = $check_products_values['customers_basket_quantity'];
+      } else {
+        $product_exists_in_cart = '0';
+      }
+    } elseif (tep_session_is_registered('nonsess_cart')) {
+      $nonsess_cart_contents = explode('|', $nonsess_cart);
+      for ($i=0;$i<sizeof($nonsess_cart_contents);$i++) {
+        $product_info = explode(':', $nonsess_cart_contents[$i]);
+        if ($product_info[0] == $HTTP_GET_VARS['products_id']) {
+          $product_exists_in_cart = '1';
+          $product_quantity_in_cart = $product_info[1];
+        }
+      }
+    }
+?>
       <tr>
-        <td><br><table border="0" width="100%" cellspacing="0" cellpadding="0">
+<?      
+// lets retrieve all $HTTP_GET_VARS keys and values..
+    $keys = array_keys($HTTP_GET_VARS);
+    $values = array_values($HTTP_GET_VARS);
+
+    $get_params = '';
+    $get_params_back = ''; // this one is for the back button (needs to remove the last GET parameter (products_id))
+    for ($i=0;$i<sizeof($keys);$i++) {
+      $get_params.=$keys[$i] . '=' . $values[$i] . '&';
+      if (($i + 1) != sizeof($keys)) {
+        $get_params_back.=$keys[$i] . '=' . $values[$i] . '&';
+      }
+    }
+    $get_params = substr($get_params, 0, -1); //remove trailing &
+    $get_params_back = substr($get_params_back, 0, -1); //remove trailing &
+?>
+        <td><br><form name="cart_quantity" method="post" action="<?=tep_href_link(FILENAME_SHOPPING_CART, 'action=update_quantity', 'NONSSL');?>"><table border="0" width="100%" cellspacing="0" cellpadding="0">
           <tr>
 <?
     if ($reviews_values['count'] == '0') {
@@ -164,27 +155,25 @@
     } else {
       echo '            <td nowrap><font face="' . TEXT_FONT_FACE . '" size="' . TEXT_FONT_SIZE . '" color="' . TEXT_FONT_COLOR . '">&nbsp;<a href="' . tep_href_link(FILENAME_PRODUCT_REVIEWS, $get_params, 'NONSSL') . '">' . tep_image(DIR_IMAGES . 'button_reviews.gif', '78', '24', '0', IMAGE_REVIEWS) . '</a>&nbsp;</font></td>' . "\n";
     }
-
     if ($product_exists_in_cart == '1') {
       echo '            <td align="right" nowrap><font face="' . TEXT_FONT_FACE . '" size="' . TEXT_FONT_SIZE . '" color="' . TEXT_FONT_COLOR . '">&nbsp;<input type="text" name="cart_quantity" value="' . $product_quantity_in_cart . '" maxlength="2" size="2">&nbsp;&nbsp;<input type="hidden" name="products_id" value="' . $product_info_values['products_id'] . '">' . tep_image_submit(DIR_IMAGES . 'button_update_cart.gif', '116', '24', '0', IMAGE_UPDATE_CART) . '&nbsp;&nbsp;&nbsp;&nbsp;<a href="' . tep_href_link(FILENAME_SHOPPING_CART, 'action=remove_product&products_id=' . $product_info_values['products_id'], 'NONSSL') . '">' . tep_image(DIR_IMAGES . 'button_remove_all.gif', '113', '24', '0', IMAGE_REMOVE_ALL) . '</a>&nbsp;&nbsp;</font></td>' . "\n";
     } else {
-      echo '            <td align="right" nowrap><font face="' . TEXT_FONT_FACE . '" size="' . TEXT_FONT_SIZE . '" color="' . TEXT_FONT_COLOR . '">&nbsp;<input type="text" name="cart_quantity" value="1" maxlength="2" size="2">&nbsp;&nbsp;<input type="hidden" name="products_id" value="' . $product_info_values['products_id'] . '">' . tep_image_submit(DIR_IMAGES . 'button_add_to_cart.gif', '116', '24', '0', IMAGE_ADD_TO_CART);
+      echo '            <td align="right" nowrap><font face="' . TEXT_FONT_FACE . '" size="' . TEXT_FONT_SIZE . '" color="' . TEXT_FONT_COLOR . '">&nbsp;<a href="' . tep_href_link(FILENAME_SHOPPING_CART, 'action=add_product&products_id=' . $product_info_values['products_id'], 'NONSSL') . '">' . tep_image(DIR_IMAGES . 'button_add_to_cart.gif', '117', '24', '0', IMAGE_ADD_TO_CART) . '</a>';
       if ($get_params_back != '') {
-        echo '&nbsp;&nbsp;&nbsp;&nbsp;<a href="' . tep_href_link(FILENAME_DEFAULT, $get_params_back, 'NONSSL') . '">' . tep_image(DIR_IMAGES . 'button_back.gif', '58', '24', '0', IMAGE_BACK) . '</a>';
+        echo '&nbsp;&nbsp;&nbsp;&nbsp;<a href="' . tep_href_link(FILENAME_PRODUCT_LIST, $get_params_back, 'NONSSL') . '">' . tep_image(DIR_IMAGES . 'button_back.gif', '58', '24', '0', IMAGE_BACK) . '</a>';
       }
       echo '&nbsp;</font></td>' . "\n";
     }
 ?>
           </tr>
-        </table></td>
+        </table></form></td>
       </tr>
 <?
-  $include_file = DIR_MODULES . FILENAME_ALSO_PURCHASED_PRODUCTS; include(DIR_INCLUDES . 'include_once.php');
   }
 ?>
-    </table></form></td>
+    </table></td>
 <!-- body_text_eof //-->
-    <td width="<? echo BOX_WIDTH; ?>" valign="top"><table border="0" width="<? echo BOX_WIDTH; ?>" cellspacing="0" cellpadding="0">
+    <td width="<?=BOX_WIDTH;?>" valign="top"><table border="0" width="<?=BOX_WIDTH;?>" cellspacing="0" cellpadding="0">
       <tr>
         <td width="100%"><table border="0" width="100%" cellspacing="0" cellpadding="2">
 <!-- right_navigation //-->

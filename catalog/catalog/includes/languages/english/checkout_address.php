@@ -1,7 +1,7 @@
 <?
 /*
-English Text for The Exchange Project Preview Release 2.0
-Last Update: 01/12/2000
+English Text for The Exchange Project Preview Release 1.1
+Last Update: 14/05/2000
 Author(s): Harald Ponce de Leon (hpdl@theexchangeproject.org)
 */
 
@@ -10,7 +10,6 @@ define('NAVBAR_TITLE_2', 'Delivery Address');
 define('TOP_BAR_TITLE', 'Checkout Procedure');
 define('HEADING_TITLE', 'Product Delivery');
 define('TABLE_HEADING_MY_ADDRESS', 'My Address');
-define('TABLE_HEADING_SHIPPING_INFO', 'Shipping Method');
 define('TABLE_HEADING_DELIVER_TO', 'Deliver To');
 define('TABLE_HEADING_ADDRESS_BOOK', 'Address Book');
 define('TEXT_ADDRESS_BOOK_NO_ENTRIES', 'Your Address Book has currently no entries!');

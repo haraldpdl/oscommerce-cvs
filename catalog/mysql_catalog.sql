@@ -1,30 +1,23 @@
-# The Exchange Project
-# Database Model for Preview Release 2.0
+# MySQL dump 7.1
 #
-# NOTE: * Please make any modifications to this file by hand!
-#       * DO NOT use a mysqldump created file for new changes!
-#       * Please take note of the table structure, and use this
-#         structure as a standard for future modifications!
-#       * To see the 'diff'erence between MySQL databases, use
-#         the mysqldiff perl script located in the extras
-#         directory of the 'catalog' module.
+# Host: localhost    Database: catalog
+#--------------------------------------------------------
+# Server version	3.22.32
 
 #
 # Table structure for table 'address_book'
 #
-
 CREATE TABLE address_book (
-  address_book_id int(5) NOT NULL auto_increment,
-  entry_gender char(1) NOT NULL,
-  entry_firstname varchar(32) NOT NULL,
-  entry_lastname varchar(32) NOT NULL,
-  entry_street_address varchar(64) NOT NULL,
+  address_book_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  entry_gender char(1) DEFAULT '' NOT NULL,
+  entry_firstname varchar(32) DEFAULT '' NOT NULL,
+  entry_lastname varchar(32) DEFAULT '' NOT NULL,
+  entry_street_address varchar(64) DEFAULT '' NOT NULL,
   entry_suburb varchar(32),
-  entry_postcode varchar(10) NOT NULL,
-  entry_city varchar(32) NOT NULL,
+  entry_postcode varchar(8) DEFAULT '' NOT NULL,
+  entry_city varchar(32) DEFAULT '' NOT NULL,
   entry_state varchar(32),
-  entry_country_id int(5) NOT NULL,
-  entry_zone_id int(5) NOT NULL,
+  entry_country varchar(32) DEFAULT '' NOT NULL,
   PRIMARY KEY (address_book_id)
 );
 
@@ -32,14 +25,14 @@ CREATE TABLE address_book (
 # Dumping data for table 'address_book'
 #
 
+
 #
 # Table structure for table 'address_book_to_customers'
 #
-
 CREATE TABLE address_book_to_customers (
-  address_book_to_customers_id int(5) NOT NULL auto_increment,
-  address_book_id int(5) NOT NULL,
-  customers_id int(5) NOT NULL,
+  address_book_to_customers_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  address_book_id int(5) DEFAULT '0' NOT NULL,
+  customers_id int(5) DEFAULT '0' NOT NULL,
   PRIMARY KEY (address_book_to_customers_id)
 );
 
@@ -47,144 +40,72 @@ CREATE TABLE address_book_to_customers (
 # Dumping data for table 'address_book_to_customers'
 #
 
+
 #
-# Table structure for table 'categories'
+# Table structure for table 'category_index'
+#
+CREATE TABLE category_index (
+  category_index_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  category_index_name varchar(32) DEFAULT '' NOT NULL,
+  sql_select varchar(16) DEFAULT '' NOT NULL,
+  PRIMARY KEY (category_index_id)
+);
+
+#
+# Dumping data for table 'category_index'
 #
 
-CREATE TABLE categories (
-  categories_id int(5) NOT NULL auto_increment,
-  categories_name varchar(32) NOT NULL,
-  categories_image varchar(64),
-  parent_id int(5),
+INSERT INTO category_index VALUES (1,'Products','subcategories');
+INSERT INTO category_index VALUES (2,'Manufacturers','manufacturers');
+INSERT INTO category_index VALUES (3,'Genre','subcategories');
+INSERT INTO category_index VALUES (4,'Developers','manufacturers');
+INSERT INTO category_index VALUES (5,'Genre','subcategories');
+INSERT INTO category_index VALUES (6,'Distributors','manufacturers');
+
+#
+# Table structure for table 'category_index_to_top'
+#
+CREATE TABLE category_index_to_top (
+  category_index_to_top_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  category_top_id int(5) DEFAULT '0' NOT NULL,
+  category_index_id int(5),
   sort_order int(3),
-  PRIMARY KEY (categories_id),
-  KEY IDX_CATEGORIES_NAME (categories_name)
+  PRIMARY KEY (category_index_to_top_id)
 );
 
 #
-# Dumping data for table 'categories'
+# Dumping data for table 'category_index_to_top'
 #
 
-INSERT INTO categories VALUES (1,'Hardware','images/category_hardware.gif',0,1);
-INSERT INTO categories VALUES (2,'Software','images/category_software.gif',0,2);
-INSERT INTO categories VALUES (3,'DVD Movies','images/category_dvd_movies.gif',0,3);
-INSERT INTO categories VALUES (4,'Graphics Cards','images/subcategory_graphic_cards.gif',1,0);
-INSERT INTO categories VALUES (5,'Printers','images/subcategory_printers.gif',1,0);
-INSERT INTO categories VALUES (6,'Monitors','images/subcategory_monitors.gif',1,0);
-INSERT INTO categories VALUES (7,'Speakers','images/subcategory_speakers.gif',1,0);
-INSERT INTO categories VALUES (8,'Keyboards','images/subcategory_keyboards.gif',1,0);
-INSERT INTO categories VALUES (9,'Mice','images/subcategory_mice.gif',1,0);
-INSERT INTO categories VALUES (10,'Action','images/subcategory_action.gif',3,0);
-INSERT INTO categories VALUES (11,'Science Fiction','images/subcategory_science_fiction.gif',3,0);
-INSERT INTO categories VALUES (12,'Comedy','images/subcategory_comedy.gif',3,0);
-INSERT INTO categories VALUES (13,'Cartoons','images/subcategory_cartoons.gif',3,0);
-INSERT INTO categories VALUES (14,'Thriller','images/subcategory_thriller.gif',3,0);
-INSERT INTO categories VALUES (15,'Drama','images/subcategory_drama.gif',3,0);
-INSERT INTO categories VALUES (16,'Memory','images/subcategory_memory.gif',1,0);
-INSERT INTO categories VALUES (17,'CDROM Drives','images/subcategory_cdrom_drives.gif',1,0);
-INSERT INTO categories VALUES (18,'Simulation','images/subcategory_simulation.gif',2,0);
-INSERT INTO categories VALUES (19,'Action','images/subcategory_action_games.gif',2,0);
-INSERT INTO categories VALUES (20,'Strategy','images/subcategory_strategy.gif',2,0);
+INSERT INTO category_index_to_top VALUES (1,1,1,1);
+INSERT INTO category_index_to_top VALUES (2,1,2,2);
+INSERT INTO category_index_to_top VALUES (3,2,3,1);
+INSERT INTO category_index_to_top VALUES (4,2,4,2);
+INSERT INTO category_index_to_top VALUES (5,3,5,1);
+INSERT INTO category_index_to_top VALUES (6,3,6,2);
 
 #
-# Table structure for table 'configuration'
+# Table structure for table 'category_top'
 #
-
-CREATE TABLE configuration (
-  configuration_id int(5) NOT NULL auto_increment,
-  configuration_title varchar(64) NOT NULL,
-  configuration_key varchar(64) NOT NULL,
-  configuration_value varchar(255) NOT NULL,
-  configuration_description varchar(255) NOT NULL,
-  configuration_group_id int(5) NOT NULL,
-  sort_order int(5) NULL,
-  last_modified timestamp(14) NULL,
-  date_added timestamp(14) NOT NULL,
-  use_function varchar(32) NULL,
-  PRIMARY KEY (configuration_id)
+CREATE TABLE category_top (
+  category_top_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  category_top_name varchar(32) DEFAULT '' NOT NULL,
+  sort_order int(3),
+  category_image varchar(64),
+  PRIMARY KEY (category_top_id)
 );
 
 #
-# Dumping data for table 'configuration'
+# Dumping data for table 'category_top'
 #
 
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Store Name', 'STORE_NAME', 'The Exchange Project', 'The name of my store', '1', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Store Owner', 'STORE_OWNER', 'Harald Ponce de Leon', 'The name of my store owner', '1', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('E-Mail Address', 'STORE_OWNER_EMAIL_ADDRESS', 'hpdl@theexchangeproject.org', 'The e-mail address of my store owner', '1', '3', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('E-Mail From', 'EMAIL_FROM', 'The Exchange Project <hpdl@theexchangeproject.org>', 'The e-mail address used in (sent) e-mails', '1', '4', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, use_function, date_added) VALUES ('Country', 'STORE_COUNTRY', '81', 'The country my store is located in', '1', '5', 'tep_get_country_name', now());
-
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('First Name', 'ENTRY_FIRST_NAME_MIN_LENGTH', '3', 'Minimum length of first name', '2', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Last Name', 'ENTRY_LAST_NAME_MIN_LENGTH', '3', 'Minimum length of last name', '2', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Date of Birth', 'ENTRY_DOB_MIN_LENGTH', '10', 'Minimum length of date of birth', '2', '3', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('E-Mail Address', 'ENTRY_EMAIL_ADDRESS_MIN_LENGTH', '6', 'Minimum length of e-mail address', '2', '4', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Street Address', 'ENTRY_STREET_ADDRESS_MIN_LENGTH', '5', 'Minimum length of street address', '2', '5', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Post Code', 'ENTRY_POSTCODE_MIN_LENGTH', '4', 'Minimum length of post code', '2', '6', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('City', 'ENTRY_CITY_MIN_LENGTH', '4', 'Minimum length of city', '2', '7', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Telephone Number', 'ENTRY_TELEPHONE_MIN_LENGTH', '3', 'Minimum length of telephone number', '2', '8', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Password', 'ENTRY_PASSWORD_MIN_LENGTH', '5', 'Minimum length of password', '2', '9', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Credit Card Owner Name', 'CC_OWNER_MIN_LENGTH', '3', 'Minimum length of credit card owner name', '2', '10', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Credit Card Number', 'CC_NUMBER_MIN_LENGTH', '10', 'Minimum length of credit card number', '2', '11', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Credit Card Expiry Date', 'CC_EXPIRY_MIN_LENGTH', '4', 'Minimum length of credit card expiry date', '2', '12', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Review Text', 'REVIEW_TEXT_MIN_LENGTH', '50', 'Minimum length of review text', '2', '13', now());
-
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Address Book Entries', 'MAX_ADDRESS_BOOK_ENTRIES', '5', 'Maximum address book entries a customer is allowed to have', '3', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Search Results', 'MAX_DISPLAY_SEARCH_RESULTS', '20', 'Amount of products to list', '3', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Page Links', 'MAX_DISPLAY_PAGE_LINKS', '5', 'Number of \'number\' links use for page-sets', '3', '3', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Special Products', 'MAX_DISPLAY_SPECIAL_PRODUCTS', '9', 'Mamimum number of products on special to display', '3', '4', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('New Products', 'MAX_DISPLAY_NEW_PRODUCTS', '9', 'Maximum number of new products to display in a category', '3', '5', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Products Expected', 'MAX_DISPLAY_UPCOMING_PRODUCTS', '10', 'Maximum number of products expected to display', '3', '6', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Manufacturers List', 'MAX_DISPLAY_MANUFACTURERS_IN_A_LIST', '0', 'Used in manufacturers box; when the number of manufacturers exceeds this number, a drop-down list will be displayed instead of the default list', '3', '7', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Length of Manufacturers Name', 'MAX_DISPLAY_MANUFACTURER_NAME_LEN', '15', 'Used in manufacturers box; maximum length of manufacturers name to display', '3', '8', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('New Reviews', 'MAX_DISPLAY_NEW_REVIEWS', '6', 'Maximum number of new reviews to display', '3', '9', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Selection of Random Reviews', 'MAX_RANDOM_SELECT_REVIEWS', '10', 'How many records to select from to choose one random product review', '3', '10', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Selection of Random New Reviews', 'MAX_RANDOM_SELECT_NEW', '10', 'How many records to select from to choose one random new product to display', '3', '11', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Selection of Products on Special', 'MAX_RANDOM_SELECT_SPECIALS', '10', 'How many records to select from to choose one random product special to display', '3', '12', now());
-insert into configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) values ('Categories To List Per Row', 'MAX_DISPLAY_CATEGORIES_PER_ROW', '3', 'How many categories to list per row', '3', '13', now());
-
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Small Image Width', 'SMALL_IMAGE_WIDTH', '100', 'The pixel width of small images', '4', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Small Image Height', 'SMALL_IMAGE_HEIGHT', '80', 'The pixel height of small images', '4', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Heading Image Width', 'HEADING_IMAGE_WIDTH', '85', 'The pixel width of heading images', '4', '3', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Heading Image Height', 'HEADING_IMAGE_HEIGHT', '60', 'The pixel height of heading images', '4', '4', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Subcategory Image Width', 'SUBCATEGORY_IMAGE_WIDTH', '100', 'The pixel width of subcategory images', '4', '5', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Subcategory Image Height', 'SUBCATEGORY_IMAGE_HEIGHT', '57', 'The pixel height of subcategory images', '4', '6', now());
-
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('General', 'FONT_STYLE_GENERAL', '<font face="Verdana, Arial" size="2">', 'General font style', '5', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Info-Box Headings', 'FONT_STYLE_INFO_BOX_HEADING', '<font face="Tahoma, Verdana, Arial" size="2">', 'Font style for info-box headings', '5', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Info-Box Contents', 'FONT_STYLE_INFO_BOX_BODY', '<font face="Verdana, Arial" size="1">', 'Font style for info-box contents', '5', '3', now());
-
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Allow Cash On Delivery (COD)', 'PAYMENT_SUPPORT_COD', '1', 'Do you want to accept COD (Cash On Delevery) payments?', '6', '1', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Allow Credit Card', 'PAYMENT_SUPPORT_CC', '1', 'Do you want to accept credit card payments?', '6', '2', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('Allow PayPal', 'PAYMENT_SUPPORT_PAYPAL', '1', 'Do you want to accept PayPal payments?', '6', '3', now());
-INSERT INTO configuration (configuration_title, configuration_key, configuration_value, configuration_description, configuration_group_id, sort_order, date_added) VALUES ('PayPal ID', 'PAYPAL_ID', 'you@yourbuisness.com', 'Your buisness ID at PayPal.  Usually the email address you signed up with.  You can create a free PayPal account <a href="http://www.paypal.com" target="_blank"><u>here</u></a>.', '6', '4', now());
-
-#
-# Table structure for table 'configuration_group'
-#
-
-CREATE TABLE configuration_group (
-  configuration_group_id int(5) NOT NULL auto_increment,
-  configuration_group_title varchar(64) NOT NULL,
-  configuration_group_description varchar(255) NOT NULL,
-  sort_order int(5) NULL,
-  PRIMARY KEY (configuration_group_id)
-);
-
-#
-# Dumping data for table 'configuration_group'
-#
-
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('My Store', 'General information about my store', '1');
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('Minimum Values', 'The minimum values for functions / data', '2');
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('Maximum Values', 'The maximum values for functions / data', '3');
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('Images', 'Image parameters', '4');
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('Font Styles', 'Font stlyes used for text output', '5');
-INSERT INTO configuration_group (configuration_group_title, configuration_group_description, sort_order) VALUES ('Payment Options', 'Payment options available at my store', '6');
+INSERT INTO category_top VALUES (1,'Hardware',1,'images/category_hardware.gif');
+INSERT INTO category_top VALUES (2,'Software',2,'images/category_software.gif');
+INSERT INTO category_top VALUES (3,'DVD Movies',3,'images/category_dvd_movies.gif');
 
 #
 # Table structure for table 'counter'
 #
-
 CREATE TABLE counter (
   startdate char(8),
   counter int(12)
@@ -194,12 +115,11 @@ CREATE TABLE counter (
 # Dumping data for table 'counter'
 #
 
-INSERT INTO counter VALUES ('20000312',148052);
+INSERT INTO counter VALUES ('20000312',147897);
 
 #
 # Table structure for table 'counter_history'
 #
-
 CREATE TABLE counter_history (
   month char(8),
   counter int(12)
@@ -209,306 +129,26 @@ CREATE TABLE counter_history (
 # Dumping data for table 'counter_history'
 #
 
-#
-# Table structure for table 'address_format'
-#
-
-CREATE TABLE address_format (
-  address_format_id int(5) NOT NULL auto_increment,
-  address_format varchar(128) NOT NULL,
-  address_summary varchar(48) NOT NULL,
-  PRIMARY KEY (address_format_id)
-);
-
-#
-# Dumping data for table 'address_format'
-#
-# 1 - Default, 2 - USA, 3 - Spain, 4 - Singapore
-
-INSERT INTO address_format VALUES (1, '$firstname $lastname$cr$streets$cr$city, $postcode$cr$statecomma$country','$city / $country');
-INSERT INTO address_format VALUES (2, '$firstname $lastname$cr$streets$cr$city, $state    $postcode$cr$country','$city, $state / $country');
-INSERT INTO address_format VALUES (3, '$firstname $lastname$cr$streets$cr$city$cr$postcode - $statecomma$country','$city / $country');
-INSERT INTO address_format VALUES (4, '$firstname $lastname$cr$streets$cr$city ($postcode)$cr$country', '$postcode / $country');
-
-#
-# Table structure for table 'countries'
-#
-
-CREATE TABLE countries (
-  countries_id int(5) NOT NULL auto_increment,
-  countries_name varchar(64) NOT NULL,
-  countries_iso_code_2 char(2) NOT NULL,
-  countries_iso_code_3 char(3) NOT NULL,
-  address_format_id int(5) NOT NULL,
-  PRIMARY KEY (countries_id),
-  KEY IDX_COUNTRIES_NAME (countries_name)
-);
-
-#
-# Dumping data for table 'countries'
-#
-
-INSERT INTO countries VALUES (1,'Afghanistan','AF','AFG','1');
-INSERT INTO countries VALUES (2,'Albania','AL','ALB','1');
-INSERT INTO countries VALUES (3,'Algeria','DZ','DZA','1');
-INSERT INTO countries VALUES (4,'American Samoa','AS','ASM','1');
-INSERT INTO countries VALUES (5,'Andorra','AD','AND','1');
-INSERT INTO countries VALUES (6,'Angola','AO','AGO','1');
-INSERT INTO countries VALUES (7,'Anguilla','AI','AIA','1');
-INSERT INTO countries VALUES (8,'Antarctica','AQ','ATA','1');
-INSERT INTO countries VALUES (9,'Antigua and Barbuda','AG','ATG','1');
-INSERT INTO countries VALUES (10,'Argentina','AR','ARG','1');
-INSERT INTO countries VALUES (11,'Armenia','AM','ARM','1');
-INSERT INTO countries VALUES (12,'Aruba','AW','ABW','1');
-INSERT INTO countries VALUES (13,'Australia','AU','AUS','1');
-INSERT INTO countries VALUES (14,'Austria','AT','AUT','1');
-INSERT INTO countries VALUES (15,'Azerbaijan','AZ','AZE','1');
-INSERT INTO countries VALUES (16,'Bahamas','BS','BHS','1');
-INSERT INTO countries VALUES (17,'Bahrain','BH','BHR','1');
-INSERT INTO countries VALUES (18,'Bangladesh','BD','BGD','1');
-INSERT INTO countries VALUES (19,'Barbados','BB','BRB','1');
-INSERT INTO countries VALUES (20,'Belarus','BY','BLR','1');
-INSERT INTO countries VALUES (21,'Belgium','BE','BEL','1');
-INSERT INTO countries VALUES (22,'Belize','BZ','BLZ','1');
-INSERT INTO countries VALUES (23,'Benin','BJ','BEN','1');
-INSERT INTO countries VALUES (24,'Bermuda','BM','BMU','1');
-INSERT INTO countries VALUES (25,'Bhutan','BT','BTN','1');
-INSERT INTO countries VALUES (26,'Bolivia','BO','BOL','1');
-INSERT INTO countries VALUES (27,'Bosnia and Herzegowina','BA','BIH','1');
-INSERT INTO countries VALUES (28,'Botswana','BW','BWA','1');
-INSERT INTO countries VALUES (29,'Bouvet Island','BV','BVT','1');
-INSERT INTO countries VALUES (30,'Brazil','BR','BRA','1');
-INSERT INTO countries VALUES (31,'British Indian Ocean Territory','IO','IOT','1');
-INSERT INTO countries VALUES (32,'Brunei Darussalam','BN','BRN','1');
-INSERT INTO countries VALUES (33,'Bulgaria','BG','BGR','1');
-INSERT INTO countries VALUES (34,'Burkina Faso','BF','BFA','1');
-INSERT INTO countries VALUES (35,'Burundi','BI','BDI','1');
-INSERT INTO countries VALUES (36,'Cambodia','KH','KHM','1');
-INSERT INTO countries VALUES (37,'Cameroon','CM','CMR','1');
-INSERT INTO countries VALUES (38,'Canada','CA','CAN','1');
-INSERT INTO countries VALUES (39,'Cape Verde','CV','CPV','1');
-INSERT INTO countries VALUES (40,'Cayman Islands','KY','CYM','1');
-INSERT INTO countries VALUES (41,'Central African Republic','CF','CAF','1');
-INSERT INTO countries VALUES (42,'Chad','TD','TCD','1');
-INSERT INTO countries VALUES (43,'Chile','CL','CHL','1');
-INSERT INTO countries VALUES (44,'China','CN','CHN','1');
-INSERT INTO countries VALUES (45,'Christmas Island','CX','CXR','1');
-INSERT INTO countries VALUES (46,'Cocos (Keeling) Islands','CC','CCK','1');
-INSERT INTO countries VALUES (47,'Colombia','CO','COL','1');
-INSERT INTO countries VALUES (48,'Comoros','KM','COM','1');
-INSERT INTO countries VALUES (49,'Congo','CG','COG','1');
-INSERT INTO countries VALUES (50,'Cook Islands','CK','COK','1');
-INSERT INTO countries VALUES (51,'Costa Rica','CR','CRI','1');
-INSERT INTO countries VALUES (52,'Cote D\'Ivoire','CI','CIV','1');
-INSERT INTO countries VALUES (53,'Croatia','HR','HRV','1');
-INSERT INTO countries VALUES (54,'Cuba','CU','CUB','1');
-INSERT INTO countries VALUES (55,'Cyprus','CY','CYP','1');
-INSERT INTO countries VALUES (56,'Czech Republic','CZ','CZE','1');
-INSERT INTO countries VALUES (57,'Denmark','DK','DNK','1');
-INSERT INTO countries VALUES (58,'Djibouti','DJ','DJI','1');
-INSERT INTO countries VALUES (59,'Dominica','DM','DMA','1');
-INSERT INTO countries VALUES (60,'Dominican Republic','DO','DOM','1');
-INSERT INTO countries VALUES (61,'East Timor','TP','TMP','1');
-INSERT INTO countries VALUES (62,'Ecuador','EC','ECU','1');
-INSERT INTO countries VALUES (63,'Egypt','EG','EGY','1');
-INSERT INTO countries VALUES (64,'El Salvador','SV','SLV','1');
-INSERT INTO countries VALUES (65,'Equatorial Guinea','GQ','GNQ','1');
-INSERT INTO countries VALUES (66,'Eritrea','ER','ERI','1');
-INSERT INTO countries VALUES (67,'Estonia','EE','EST','1');
-INSERT INTO countries VALUES (68,'Ethiopia','ET','ETH','1');
-INSERT INTO countries VALUES (69,'Falkland Islands (Malvinas)','FK','FLK','1');
-INSERT INTO countries VALUES (70,'Faroe Islands','FO','FRO','1');
-INSERT INTO countries VALUES (71,'Fiji','FJ','FJI','1');
-INSERT INTO countries VALUES (72,'Finland','FI','FIN','1');
-INSERT INTO countries VALUES (73,'France','FR','FRA','1');
-INSERT INTO countries VALUES (74,'France, MEtropolitan','FX','FXX','1');
-INSERT INTO countries VALUES (75,'French Guiana','GF','GUF','1');
-INSERT INTO countries VALUES (76,'French Polynesia','PF','PYF','1');
-INSERT INTO countries VALUES (77,'French Southern Territories','TF','ATF','1');
-INSERT INTO countries VALUES (78,'Gabon','GA','GAB','1');
-INSERT INTO countries VALUES (79,'Gambia','GM','GMB','1');
-INSERT INTO countries VALUES (80,'Georgia','GE','GEO','1');
-INSERT INTO countries VALUES (81,'Germany','DE','DEU','1');
-INSERT INTO countries VALUES (82,'Ghana','GH','GHA','1');
-INSERT INTO countries VALUES (83,'Gibraltar','GI','GIB','1');
-INSERT INTO countries VALUES (84,'Greece','GR','GRC','1');
-INSERT INTO countries VALUES (85,'Greenland','GL','GRL','1');
-INSERT INTO countries VALUES (86,'Grenada','GD','GRD','1');
-INSERT INTO countries VALUES (87,'Guadeloupe','GP','GLP','1');
-INSERT INTO countries VALUES (88,'Guam','GU','GUM','1');
-INSERT INTO countries VALUES (89,'Guatemala','GT','GTM','1');
-INSERT INTO countries VALUES (90,'Guinea','GN','GIN','1');
-INSERT INTO countries VALUES (91,'Guinea-bissau','GW','GNB','1');
-INSERT INTO countries VALUES (92,'Guyana','GY','GUY','1');
-INSERT INTO countries VALUES (93,'Haiti','HT','HTI','1');
-INSERT INTO countries VALUES (94,'Heard and Mc Donald Islands','HM','HMD','1');
-INSERT INTO countries VALUES (95,'Honduras','HN','HND','1');
-INSERT INTO countries VALUES (96,'Hong Kong','HK','HKG','1');
-INSERT INTO countries VALUES (97,'Hungary','HU','HUN','1');
-INSERT INTO countries VALUES (98,'Iceland','IS','ISL','1');
-INSERT INTO countries VALUES (99,'India','IN','IND','1');
-INSERT INTO countries VALUES (100,'Indonesia','ID','IDN','1');
-INSERT INTO countries VALUES (101,'Iran (Islamic Republic of)','IR','IRN','1');
-INSERT INTO countries VALUES (102,'Iraq','IQ','IRQ','1');
-INSERT INTO countries VALUES (103,'Ireland','IE','IRL','1');
-INSERT INTO countries VALUES (104,'Israel','IL','ISR','1');
-INSERT INTO countries VALUES (105,'Italy','IT','ITA','1');
-INSERT INTO countries VALUES (106,'Jamaica','JM','JAM','1');
-INSERT INTO countries VALUES (107,'Japan','JP','JPN','1');
-INSERT INTO countries VALUES (108,'Jordan','JO','JOR','1');
-INSERT INTO countries VALUES (109,'Kazakhstan','KZ','KAZ','1');
-INSERT INTO countries VALUES (110,'Kenya','KE','KEN','1');
-INSERT INTO countries VALUES (111,'Kiribati','KI','KIR','1');
-INSERT INTO countries VALUES (112,'Korea, Democratic People\'s Republic of','KP','PRK','1');
-INSERT INTO countries VALUES (113,'Korea, Republic of','KR','KOR','1');
-INSERT INTO countries VALUES (114,'Kuwait','KW','KWT','1');
-INSERT INTO countries VALUES (115,'Kyrgyzstan','KG','KGZ','1');
-INSERT INTO countries VALUES (116,'Lao People\'s Democratic Republic','LA','LAO','1');
-INSERT INTO countries VALUES (117,'Latvia','LV','LVA','1');
-INSERT INTO countries VALUES (118,'Lebanon','LB','LBN','1');
-INSERT INTO countries VALUES (119,'Lesotho','LS','LSO','1');
-INSERT INTO countries VALUES (120,'Liberia','LR','LBR','1');
-INSERT INTO countries VALUES (121,'Libyan Arab Jamahiriya','LY','LBY','1');
-INSERT INTO countries VALUES (122,'Liechtenstein','LI','LIE','1');
-INSERT INTO countries VALUES (123,'Lithuania','LT','LTU','1');
-INSERT INTO countries VALUES (124,'Luxembourg','LU','LUX','1');
-INSERT INTO countries VALUES (125,'Macau','MO','MAC','1');
-INSERT INTO countries VALUES (126,'Macedonia, The Former Yugoslav Republic of','MK','MKD','1');
-INSERT INTO countries VALUES (127,'Madagascar','MG','MDG','1');
-INSERT INTO countries VALUES (128,'Malawi','MW','MWI','1');
-INSERT INTO countries VALUES (129,'Malaysia','MY','MYS','1');
-INSERT INTO countries VALUES (130,'Maldives','MV','MDV','1');
-INSERT INTO countries VALUES (131,'Mali','ML','MLI','1');
-INSERT INTO countries VALUES (132,'Malta','MT','MLT','1');
-INSERT INTO countries VALUES (133,'Marshall Islands','MH','MHL','1');
-INSERT INTO countries VALUES (134,'Martinique','MQ','MTQ','1');
-INSERT INTO countries VALUES (135,'Mauritania','MR','MRT','1');
-INSERT INTO countries VALUES (136,'Mauritius','MU','MUS','1');
-INSERT INTO countries VALUES (137,'Mayotte','YT','MYT','1');
-INSERT INTO countries VALUES (138,'Mexico','MX','MEX','1');
-INSERT INTO countries VALUES (139,'Micronesia, Federated States of','FM','FSM','1');
-INSERT INTO countries VALUES (140,'Moldova, Republic of','MD','MDA','1');
-INSERT INTO countries VALUES (141,'Monaco','MC','MCO','1');
-INSERT INTO countries VALUES (142,'Mongolia','MN','MNG','1');
-INSERT INTO countries VALUES (143,'Montserrat','MS','MSR','1');
-INSERT INTO countries VALUES (144,'Morocco','MA','MAR','1');
-INSERT INTO countries VALUES (145,'Mozambique','MZ','MOZ','1');
-INSERT INTO countries VALUES (146,'Myanmar','MM','MMR','1');
-INSERT INTO countries VALUES (147,'Namibia','NA','NAM','1');
-INSERT INTO countries VALUES (148,'Nauru','NR','NRU','1');
-INSERT INTO countries VALUES (149,'Nepal','NP','NPL','1');
-INSERT INTO countries VALUES (150,'Netherlands','NL','NLD','1');
-INSERT INTO countries VALUES (151,'Netherlands Antilles','AN','ANT','1');
-INSERT INTO countries VALUES (152,'New Caledonia','NC','NCL','1');
-INSERT INTO countries VALUES (153,'New Zealand','NZ','NZL','1');
-INSERT INTO countries VALUES (154,'Nicaragua','NI','NIC','1');
-INSERT INTO countries VALUES (155,'Niger','NE','NER','1');
-INSERT INTO countries VALUES (156,'Nigeria','NG','NGA','1');
-INSERT INTO countries VALUES (157,'Niue','NU','NIU','1');
-INSERT INTO countries VALUES (158,'Norfolk Island','NF','NFK','1');
-INSERT INTO countries VALUES (159,'Northern Mariana Islands','MP','MNP','1');
-INSERT INTO countries VALUES (160,'Norway','NO','NOR','1');
-INSERT INTO countries VALUES (161,'Oman','OM','OMN','1');
-INSERT INTO countries VALUES (162,'Pakistan','PK','PAK','1');
-INSERT INTO countries VALUES (163,'Palau','PW','PLW','1');
-INSERT INTO countries VALUES (164,'Panama','PA','PAN','1');
-INSERT INTO countries VALUES (165,'Papua New Guinea','PG','PNG','1');
-INSERT INTO countries VALUES (166,'Paraguay','PY','PRY','1');
-INSERT INTO countries VALUES (167,'Peru','PE','PER','1');
-INSERT INTO countries VALUES (168,'Philippines','PH','PHL','1');
-INSERT INTO countries VALUES (169,'Pitcairn','PN','PCN','1');
-INSERT INTO countries VALUES (170,'Poland','PL','POL','1');
-INSERT INTO countries VALUES (171,'Portugal','PT','PRT','1');
-INSERT INTO countries VALUES (172,'Puerto Rico','PR','PRI','1');
-INSERT INTO countries VALUES (173,'Qatar','QA','QAT','1');
-INSERT INTO countries VALUES (174,'Reunion','RE','REU','1');
-INSERT INTO countries VALUES (175,'Romania','RO','ROM','1');
-INSERT INTO countries VALUES (176,'Russian Federation','RU','RUS','1');
-INSERT INTO countries VALUES (177,'Rwanda','RW','RWA','1');
-INSERT INTO countries VALUES (178,'Saint Kitts and Nevis','KN','KNA','1');
-INSERT INTO countries VALUES (179,'Saint Lucia','LC','LCA','1');
-INSERT INTO countries VALUES (180,'Saint Vincent and the Grenadines','VC','VCT','1');
-INSERT INTO countries VALUES (181,'Samoa','WS','WSM','1');
-INSERT INTO countries VALUES (182,'San Marino','SM','SMR','1');
-INSERT INTO countries VALUES (183,'Sao Tome and Principe','ST','STP','1');
-INSERT INTO countries VALUES (184,'Saudi Arabia','SA','SAU','1');
-INSERT INTO countries VALUES (185,'Senegal','SN','SEN','1');
-INSERT INTO countries VALUES (186,'Seychelles','SC','SYC','1');
-INSERT INTO countries VALUES (187,'Sierra Leone','SL','SLE','1');
-INSERT INTO countries VALUES (188,'Singapore','SG','SGP', '4');
-INSERT INTO countries VALUES (189,'Slovakia (Slovak Republic)','SK','SVK','1');
-INSERT INTO countries VALUES (190,'Slovenia','SI','SVN','1');
-INSERT INTO countries VALUES (191,'Solomon Islands','SB','SLB','1');
-INSERT INTO countries VALUES (192,'Somalia','SO','SOM','1');
-INSERT INTO countries VALUES (193,'south Africa','ZA','ZAF','1');
-INSERT INTO countries VALUES (194,'South Georgia and the South Sandwich Islands','GS','SGS','1');
-INSERT INTO countries VALUES (195,'Spain','ES','ESP','3');
-INSERT INTO countries VALUES (196,'Sri Lanka','LK','LKA','1');
-INSERT INTO countries VALUES (197,'St. Helena','SH','SHN','1');
-INSERT INTO countries VALUES (198,'St. Pierre and Miquelon','PM','SPM','1');
-INSERT INTO countries VALUES (199,'Sudan','SD','SDN','1');
-INSERT INTO countries VALUES (200,'Suriname','SR','SUR','1');
-INSERT INTO countries VALUES (201,'Svalbard and Jan Mayen Islands','SJ','SJM','1');
-INSERT INTO countries VALUES (202,'Swaziland','SZ','SWZ','1');
-INSERT INTO countries VALUES (203,'Sweden','SE','SWE','1');
-INSERT INTO countries VALUES (204,'Switzerland','CH','CHE','1');
-INSERT INTO countries VALUES (205,'Syrian Arab Republic','SY','SYR','1');
-INSERT INTO countries VALUES (206,'Taiwan, Province of China','TW','TWN','1');
-INSERT INTO countries VALUES (207,'Tajikistan','TJ','TJK','1');
-INSERT INTO countries VALUES (208,'Tanzania, United Republic of','TZ','TZA','1');
-INSERT INTO countries VALUES (209,'Thailand','TH','THA','1');
-INSERT INTO countries VALUES (210,'Togo','TG','TGO','1');
-INSERT INTO countries VALUES (211,'Tokelau','TK','TKL','1');
-INSERT INTO countries VALUES (212,'Tonga','TO','TON','1');
-INSERT INTO countries VALUES (213,'Trinidad and Tobago','TT','TTO','1');
-INSERT INTO countries VALUES (214,'Tunisia','TN','TUN','1');
-INSERT INTO countries VALUES (215,'Turkey','TR','TUR','1');
-INSERT INTO countries VALUES (216,'Turkmenistan','TM','TKM','1');
-INSERT INTO countries VALUES (217,'Turks and Caicos Islands','TC','TCA','1');
-INSERT INTO countries VALUES (218,'Tuvalu','TV','TUV','1');
-INSERT INTO countries VALUES (219,'Uganda','UG','UGA','1');
-INSERT INTO countries VALUES (220,'Ukraine','UA','UKR','1');
-INSERT INTO countries VALUES (221,'United Arab Emirates','AE','ARE','1');
-INSERT INTO countries VALUES (222,'United Kingdom','GB','GBR','1');
-INSERT INTO countries VALUES (223,'United States','US','USA', '2');
-INSERT INTO countries VALUES (224,'United States Minor Outlying Islands','UM','UMI','1');
-INSERT INTO countries VALUES (225,'Uruguay','UY','URY','1');
-INSERT INTO countries VALUES (226,'Uzbekistan','UZ','UZB','1');
-INSERT INTO countries VALUES (227,'Vanuatu','VU','VUT','1');
-INSERT INTO countries VALUES (228,'Vatican City State (Holy See)','VA','VAT','1');
-INSERT INTO countries VALUES (229,'Venezuela','VE','VEN','1');
-INSERT INTO countries VALUES (230,'Viet Nam','VN','VNM','1');
-INSERT INTO countries VALUES (231,'Virgin Islands (British)','VG','VGB','1');
-INSERT INTO countries VALUES (232,'Virgin Islands (U.S.)','VI','VIR','1');
-INSERT INTO countries VALUES (233,'Wallis and Futuna Islands','WF','WLF','1');
-INSERT INTO countries VALUES (234,'Western Sahara','EH','ESH','1');
-INSERT INTO countries VALUES (235,'Yemen','YE','YEM','1');
-INSERT INTO countries VALUES (236,'Yugoslavia','YU','YUG','1');
-INSERT INTO countries VALUES (237,'Zaire','ZR','ZAR','1');
-INSERT INTO countries VALUES (238,'Zambia','ZM','ZMB','1');
-INSERT INTO countries VALUES (239,'Zimbabwe','ZW','ZWE','1');
 
 #
 # Table structure for table 'customers'
 #
-
 CREATE TABLE customers (
-  customers_id int(5) NOT NULL auto_increment,
-  customers_gender char(1) NOT NULL,
-  customers_firstname varchar(32) NOT NULL,
-  customers_lastname varchar(32) NOT NULL,
-  customers_dob varchar(8) NOT NULL,
-  customers_email_address varchar(96) NOT NULL,
-  customers_street_address varchar(64) NOT NULL,
+  customers_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  customers_gender char(1) DEFAULT '' NOT NULL,
+  customers_firstname varchar(32) DEFAULT '' NOT NULL,
+  customers_lastname varchar(32) DEFAULT '' NOT NULL,
+  customers_dob varchar(8) DEFAULT '' NOT NULL,
+  customers_email_address varchar(96) DEFAULT '' NOT NULL,
+  customers_street_address varchar(64) DEFAULT '' NOT NULL,
   customers_suburb varchar(32),
-  customers_postcode varchar(10) NOT NULL,
-  customers_city varchar(32) NOT NULL,
+  customers_postcode varchar(8) DEFAULT '' NOT NULL,
+  customers_city varchar(32) DEFAULT '' NOT NULL,
   customers_state varchar(32),
-  customers_telephone varchar(32) NOT NULL,
+  customers_country varchar(32) DEFAULT '' NOT NULL,
+  customers_telephone varchar(32) DEFAULT '' NOT NULL,
   customers_fax varchar(32),
-  customers_password varchar(40) NOT NULL,
-  customers_country_id int(5) NOT NULL,
-  customers_zone_id int(5) NOT NULL,
+  customers_password varchar(12) DEFAULT '' NOT NULL,
   PRIMARY KEY (customers_id)
 );
 
@@ -516,18 +156,16 @@ CREATE TABLE customers (
 # Dumping data for table 'customers'
 #
 
-INSERT INTO customers VALUES (1,'m','Harald','Ponce de Leon','19790903','hpdl@theexchangeproject.org','1 Way Street','','12345','Mycity','','11111','','2fb312614a2dfcafa3cd71d13e1948f0:ca',81, 0);
+INSERT INTO customers VALUES (1,'m','Harald','Ponce de Leon','19790903','hpdl@theexchangeproject.org','1 Way Street','','12345','Mycity','','NeverNeverLand','11111','','woooooo');
 
 #
 # Table structure for table 'customers_basket'
 #
-
 CREATE TABLE customers_basket (
-  customers_basket_id int(5) NOT NULL auto_increment,
-  customers_id int(5) NOT NULL,
-  products_id int(5) NOT NULL,
-  customers_basket_quantity int(2) NOT NULL,
-  final_price decimal(6,2) NOT NULL,
+  customers_basket_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  customers_id int(5) DEFAULT '0' NOT NULL,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  customers_basket_quantity int(2) DEFAULT '0' NOT NULL,
   customers_basket_date_added char(8),
   PRIMARY KEY (customers_basket_id)
 );
@@ -536,29 +174,12 @@ CREATE TABLE customers_basket (
 # Dumping data for table 'customers_basket'
 #
 
-#
-# Table structure for table 'customers_basket_attributes'
-#
-
-CREATE TABLE customers_basket_attributes (
-  customers_basket_attributes_id int(5) NOT NULL auto_increment,
-  customers_id int(5) NOT NULL,
-  products_id int(5) NOT NULL,
-  products_options_id int(5) NOT NULL,
-  products_options_value_id int(5) NOT NULL,
-  PRIMARY KEY (customers_basket_attributes_id)
-);
-
-#
-# Dumping data for table 'customers_basket_attributes'
-#
 
 #
 # Table structure for table 'customers_info'
 #
-
 CREATE TABLE customers_info (
-  customers_info_id int(5) NOT NULL,
+  customers_info_id int(5) DEFAULT '0' NOT NULL,
   customers_info_date_of_last_logon char(8),
   customers_info_number_of_logons int(5),
   customers_info_date_account_created char(8),
@@ -570,19 +191,17 @@ CREATE TABLE customers_info (
 # Dumping data for table 'customers_info'
 #
 
-INSERT INTO customers_info VALUES (1,'20001028',19,'20000312','20000514');
+INSERT INTO customers_info VALUES (1,'20000514',15,'20000312','20000514');
 
 #
 # Table structure for table 'manufacturers'
 #
-
 CREATE TABLE manufacturers (
-  manufacturers_id int(5) NOT NULL auto_increment,
-  manufacturers_name varchar(32) NOT NULL,
-  manufacturers_location tinyint(1) NOT NULL,
+  manufacturers_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  manufacturers_name varchar(32) DEFAULT '' NOT NULL,
+  manufacturers_location tinyint(1) DEFAULT '0' NOT NULL,
   manufacturers_image varchar(64),
-  PRIMARY KEY (manufacturers_id),
-  KEY IDX_MANUFACTURERS_NAME (manufacturers_name)
+  PRIMARY KEY (manufacturers_id)
 );
 
 #
@@ -600,41 +219,58 @@ INSERT INTO manufacturers VALUES (8,'GT Interactive',1,'images/manufacturer_gt_i
 INSERT INTO manufacturers VALUES (9,'Hewlett Packard',0,'images/manufacturer_hewlett_packard.gif');
 
 #
-# Table structure for table 'orders'
+# Table structure for table 'manufacturers_to_category'
+#
+CREATE TABLE manufacturers_to_category (
+  manufacturers_to_category_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  manufacturers_id int(5) DEFAULT '0' NOT NULL,
+  category_top_id int(5) DEFAULT '0' NOT NULL,
+  PRIMARY KEY (manufacturers_to_category_id)
+);
+
+#
+# Dumping data for table 'manufacturers_to_category'
 #
 
+INSERT INTO manufacturers_to_category VALUES (1,1,1);
+INSERT INTO manufacturers_to_category VALUES (2,2,1);
+INSERT INTO manufacturers_to_category VALUES (3,3,3);
+INSERT INTO manufacturers_to_category VALUES (4,4,3);
+INSERT INTO manufacturers_to_category VALUES (5,5,1);
+INSERT INTO manufacturers_to_category VALUES (6,6,1);
+INSERT INTO manufacturers_to_category VALUES (7,7,2);
+INSERT INTO manufacturers_to_category VALUES (8,8,2);
+INSERT INTO manufacturers_to_category VALUES (9,9,1);
+
+#
+# Table structure for table 'orders'
+#
 CREATE TABLE orders (
-  orders_id int(5) NOT NULL auto_increment,
-  customers_id int(5) NOT NULL,
-  customers_name varchar(64) NOT NULL,
-  customers_street_address varchar(64) NOT NULL,
+  orders_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  customers_id int(5) DEFAULT '0' NOT NULL,
+  customers_name varchar(64) DEFAULT '' NOT NULL,
+  customers_street_address varchar(64) DEFAULT '' NOT NULL,
   customers_suburb varchar(32),
-  customers_city varchar(32) NOT NULL,
-  customers_postcode varchar(10) NOT NULL,
+  customers_city varchar(32) DEFAULT '' NOT NULL,
+  customers_postcode varchar(8) DEFAULT '' NOT NULL,
   customers_state varchar(32),
-  customers_country varchar(32) NOT NULL,
-  customers_telephone varchar(32) NOT NULL,
-  customers_email_address varchar(96) NOT NULL,
-  customers_address_format_id int(5) NOT NULL,
-  delivery_name varchar(64) NOT NULL,
-  delivery_street_address varchar(64) NOT NULL,
+  customers_country varchar(32) DEFAULT '' NOT NULL,
+  customers_telephone varchar(32) DEFAULT '' NOT NULL,
+  customers_email_address varchar(96) DEFAULT '' NOT NULL,
+  delivery_name varchar(64) DEFAULT '' NOT NULL,
+  delivery_street_address varchar(64) DEFAULT '' NOT NULL,
   delivery_suburb varchar(32),
-  delivery_city varchar(32) NOT NULL,
-  delivery_postcode varchar(10) NOT NULL,
+  delivery_city varchar(32) DEFAULT '' NOT NULL,
+  delivery_postcode varchar(8) DEFAULT '' NOT NULL,
   delivery_state varchar(32),
-  delivery_country varchar(32) NOT NULL,
-  delivery_address_format_id int(5) NOT NULL,
-  payment_method varchar(12) NOT NULL,
+  delivery_country varchar(32) DEFAULT '' NOT NULL,
+  payment_method varchar(12) DEFAULT '' NOT NULL,
   cc_type varchar(20),
   cc_owner varchar(64),
   cc_number varchar(32),
   cc_expires varchar(4),
-  last_modified timestamp(14),
-  date_purchased timestamp(14),
-  shipping_cost decimal(8,2) NOT NULL,
-  shipping_method varchar(32),
-  orders_status varchar(10) NOT NULL,
-  orders_date_finished timestamp(14),
+  date_purchased varchar(8),
+  products_tax int(2),
   PRIMARY KEY (orders_id)
 );
 
@@ -645,16 +281,13 @@ CREATE TABLE orders (
 #
 # Table structure for table 'orders_products'
 #
-
 CREATE TABLE orders_products (
-  orders_products_id int(5) NOT NULL auto_increment,
-  orders_id int(5) NOT NULL,
-  products_id int(5) NOT NULL,
-  products_name varchar(64) NOT NULL,
-  products_price decimal(8,2) NOT NULL,
-  final_price decimal(8,2) NOT NULL,
-  products_tax decimal(7,4) NOT NULL,
-  products_quantity int(2) NOT NULL,
+  orders_products_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  orders_id int(5) DEFAULT '0' NOT NULL,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  products_name varchar(64) DEFAULT '' NOT NULL,
+  products_price decimal(8,2) DEFAULT '0.00' NOT NULL,
+  products_quantity int(2) DEFAULT '0' NOT NULL,
   PRIMARY KEY (orders_products_id)
 );
 
@@ -663,42 +296,19 @@ CREATE TABLE orders_products (
 #
 
 #
-# Table structure for table 'orders_products_attributes'
-#
-
-CREATE TABLE orders_products_attributes (
-  orders_products_attributes_id int(5) NOT NULL auto_increment,
-  orders_id int(5) NOT NULL,
-  orders_products_id int(5) NOT NULL,
-  products_options varchar(32) NOT NULL,
-  products_options_values varchar(32) NOT NULL,
-  options_values_price decimal(8,2) NOT NULL,
-  price_prefix char(1) NOT NULL,
-  PRIMARY KEY (orders_products_attributes_id)
-);
-
-#
-# Dumping data for table 'orders_products_attributes'
-#
-
-#
 # Table structure for table 'products'
 #
-
 CREATE TABLE products (
-  products_id int(5) NOT NULL auto_increment,
-  products_name varchar(32) NOT NULL,
+  products_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  products_name varchar(32) DEFAULT '' NOT NULL,
   products_description text,
-  products_quantity int(4) NOT NULL,
+  products_quantity int(4) DEFAULT '0' NOT NULL,
   products_model varchar(12),
   products_image varchar(64),
   products_url varchar(255),
-  products_price decimal(8,2) NOT NULL,
+  products_price decimal(8,2) DEFAULT '0.00' NOT NULL,
   products_date_added varchar(8),
-  products_viewed int(5),
-  products_weight decimal(4,2) NOT NULL,
-  products_status tinyint(1) NOT NULL,
-  products_tax_class_id int(5) NOT NULL,
+  products_viewed int(5) DEFAULT '0',
   PRIMARY KEY (products_id),
   KEY products_name (products_name)
 );
@@ -707,71 +317,40 @@ CREATE TABLE products (
 # Dumping data for table 'products'
 #
 
-INSERT INTO products VALUES (1,'Matrox G200 MMS','Reinforcing its position as a multi-monitor trailblazer, Matrox Graphics Inc. has once again developed the most flexible and highly advanced solution in the industry. Introducing the new Matrox G200 Multi-Monitor Series; the first graphics card ever to support up to four DVI digital flat panel displays on a single 8&quot; PCI board.<br><br>With continuing demand for digital flat panels in the financial workplace, the Matrox G200 MMS is the ultimate in flexible solutions. The Matrox G200 MMS also supports the new digital video interface (DVI) created by the Digital Display Working Group (DDWG) designed to ease the adoption of digital flat panels. Other configurations include composite video capture ability and onboard TV tuner, making the Matrox G200 MMS the complete solution for business needs.<br><br>Based on the award-winning MGA-G200 graphics chip, the Matrox G200 Multi-Monitor Series provides superior 2D/3D graphics acceleration to meet the demanding needs of business applications such as real-time stock quotes (Versus), live video feeds (Reuters & Bloombergs), multiple windows applications, word processing, spreadsheets and CAD.',32,'MG200MMS','images/matrox/mg200mms.gif','www.matrox.com/mga/feat_story/jun99/mms_g200.htm',299.99,'19991217',219,23.00,1,1);
-INSERT INTO products VALUES (2,'Matrix G400 32MB','<b>Dramatically Different High Performance Graphics</b><br><br>Introducing the Millennium G400 Series - a dramatically different, high performance graphics experience. Armed with the industry\'s fastest graphics chip, the Millennium G400 Series takes explosive acceleration two steps further by adding unprecedented image quality, along with the most versatile display options for all your 3D, 2D and DVD applications. As the most powerful and innovative tools in your PC\'s arsenal, the Millennium G400 Series will not only change the way you see graphics, but will revolutionize the way you use your computer.<br><br><b>Key features:</b><ul><li>New Matrox G400 256-bit DualBus graphics chip</li><li>Explosive 3D, 2D and DVD performance</li><li>DualHead Display</li><li>Superior DVD and TV output</li><li>3D Environment-Mapped Bump Mapping</li><li>Vibrant Color Quality rendering </li><li>UltraSharp DAC of up to 360 MHz</li><li>3D Rendering Array Processor</li><li>Support for 16 or 32 MB of memory</li></ul>',32,'MG400-32MB','images/matrox/mg400-32mb.gif','www.matrox.com/mga/products/mill_g400/home.htm',499.99,'19991217',228,23.00,1,1);
-INSERT INTO products VALUES (4,'The Replacement Killers','Regional Code: 2 (Japan, Europe, Middle East, South Africa).<br>Languages: English, Deutsch.<br>Subtitles: English, Deutsch, Spanish.<br>Audio: Dolby Surround 5.1.<br>Picture Format: 16:9 Wide-Screen.<br>Length: (approx) 80 minutes.<br>Other: Interactive Menus, Chapter Selection, Subtitles (more languages).',13,'DVD-RPMK','images/dvd/replacement_killers.gif','www.replacement-killers.com',42.00,'20000109',15,23.00,1,1);
-INSERT INTO products VALUES (3,'Microsoft IntelliMouse Pro','Every element of IntelliMouse Pro - from its unique arched shape to the texture of the rubber grip around its base - is the product of extensive customer and ergonomic research. Microsoft\'s popular wheel control, which now allows zooming and universal scrolling functions, gives IntelliMouse Pro outstanding comfort and efficiency.',32,'MSIMPRO','images/microsoft/msimpro.gif','www.microsoft.com/products/hardware/mouse/impro/default.htm',49.99,'20000105',346,7.00,1,1);
-INSERT INTO products VALUES (5,'Blade Runner - Director\'s Cut','Regional Code: 2 (Japan, Europe, Middle East, South Africa).<br>Languages: English, Deutsch.<br>Subtitles: English, Deutsch, Spanish.<br>Audio: Dolby Surround 5.1.<br>Picture Format: 16:9 Wide-Screen.<br>Length: (approx) 112 minutes.<br>Other: Interactive Menus, Chapter Selection, Subtitles (more languages).',17,'DVD-BLDRNDC','images/dvd/blade_runner.gif','www.bladerunner.com',35.99,'20000109',217,7.00,1,1);
-INSERT INTO products VALUES (7,'You\'ve Got Mail','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch, Spanish.\r<br>\nSubtitles: English, Deutsch, Spanish, French, Nordic, Polish.\r<br>\nAudio: Dolby Digital 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 115 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-YGEM','images/dvd/youve_got_mail.gif','www.youvegotemail.com',34.99,'20000115',94,7.00,1,1);
-INSERT INTO products VALUES (6,'The Matrix','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch.\r<br>\nAudio: Dolby Surround.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 131 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Making Of.',10,'DVD-MATR','images/dvd/the_matrix.gif','www.thematrix.com',39.99,'20000115',443,7.00,1,1);
-INSERT INTO products VALUES (8,'A Bug\'s Life','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Digital 5.1 / Dobly Surround Stereo.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 91 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-ABUG','images/dvd/a_bugs_life.gif','www.abugslife.com',35.99,'20000115',120,7.00,1,1);
-INSERT INTO products VALUES (9,'Under Siege','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 98 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-UNSG','images/dvd/under_siege.gif','',29.99,'20000115',11,7.00,1,1);
-INSERT INTO products VALUES (10,'Under Siege 2 - Dark Territory','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 98 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-UNSG2','images/dvd/under_siege2.gif','',29.99,'20000115',15,7.00,1,1);
-INSERT INTO products VALUES (11,'Fire Down Below','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 100 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-FDBL','images/dvd/fire_down_below.gif','',29.99,'20000115',13,7.00,1,1);
-INSERT INTO products VALUES (12,'Die Hard With A Vengeance','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 122 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-DHWV','images/dvd/die_hard_3.gif','',39.99,'20000115',83,7.00,1,1);
-INSERT INTO products VALUES (13,'Lethal Weapon','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 100 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-LTWP','images/dvd/lethal_weapon.gif','',34.99,'20000115',55,7.00,1,1);
-INSERT INTO products VALUES (14,'Red Corner','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 117 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-REDC','images/dvd/red_corner.gif','',32.00,'20000115',32,7.00,1,1);
-INSERT INTO products VALUES (15,'Frantic','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 115 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-FRAN','images/dvd/frantic.gif','',35.00,'20000115',37,7.00,1,1);
-INSERT INTO products VALUES (16,'Courage Under Fire','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 112 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-CUFI','images/dvd/courage_under_fire.gif','',38.99,'20000115',297,7.00,1,1);
-INSERT INTO products VALUES (17,'Speed','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 112 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-SPEED','images/dvd/speed.gif','',39.99,'20000115',48,7.00,1,1);
-INSERT INTO products VALUES (18,'Speed 2: Cruise Control','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 120 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-SPEED2','images/dvd/speed_2.gif','',42.00,'20000115',58,7.00,1,1);
-INSERT INTO products VALUES (19,'There\'s Something About Mary','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 114 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-TSAB','images/dvd/theres_something_about_mary.gif','',49.99,'20000115',180,7.00,1,1);
-INSERT INTO products VALUES (20,'Beloved','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 164 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-BELOVED','images/dvd/beloved.gif','',54.99,'20000115',53,7.00,1,1);
-INSERT INTO products VALUES (21,'SWAT 3: Close Quarters Battle','<b>Windows 95/98</b><br><br>211 in progress with shots fired. Officer down. Armed suspects with hostages. Respond Code 3! Los Angles, 2005, In the next seven days, representatives from every nation around the world will converge on Las Angles to witness the signing of the United Nations Nuclear Abolishment Treaty. The protection of these dignitaries falls on the shoulders of one organization, LAPD SWAT. As part of this elite tactical organization, you and your team have the weapons and all the training necessary to protect, to serve, and \"When needed\" to use deadly force to keep the peace. It takes more than weapons to make it through each mission. Your arsenal includes C2 charges, flashbangs, tactical grenades. opti-Wand mini-video cameras, and other devices critical to meeting your objectives and keeping your men free of injury. Uncompromised Duty, Honor and Valor!',16,'PC-SWAT3','images/sierra/swat_3.gif','www.swat3.com',79.99,'20000302',162,7.00,1,1);
-INSERT INTO products VALUES (22,'Unreal Tournament','From the creators of the best-selling Unreal, comes Unreal Tournament. A new kind of single player experience. A ruthless multiplayer revolution.<br><br>This stand-alone game showcases completely new team-based gameplay, groundbreaking multi-faceted single player action or dynamic multi-player mayhem. It\'s a fight to the finish for the title of Unreal Grand Master in the gladiatorial arena. A single player experience like no other! Guide your team of \'bots\' (virtual teamates) against the hardest criminals in the galaxy for the ultimate title - the Unreal Grand Master.',13,'PC-UNTM','images/gt_interactive/unreal_tournament.gif','www.unrealtournament.net',89.99,'20000302',502,7.00,1,1);
-INSERT INTO products VALUES (23,'The Wheel Of Time','The world in which The Wheel of Time takes place is lifted directly out of Jordan\'s pages; it\'s huge and consists of many different environments. How you navigate the world will depend largely on which game - single player or multipayer - you\'re playing. The single player experience, with a few exceptions, will see Elayna traversing the world mainly by foot (with a couple notable exceptions). In the multiplayer experience, your character will have more access to travel via Ter\'angreal, Portal Stones, and the Ways. However you move around, though, you\'ll quickly discover that means of locomotion can easily become the least of the your worries...<br><br>During your travels, you quickly discover that four locations are crucial to your success in the game. Not surprisingly, these locations are the homes of The Wheel of Time\'s main characters. Some of these places are ripped directly from the pages of Jordan\'s books, made flesh with Legend\'s unparalleled pixel-pushing ways. Other places are specific to the game, conceived and executed with the intent of expanding this game world even further. Either way, they provide a backdrop for some of the most intense first person action and strategy you\'ll have this year.',16,'PC-TWOF','images/gt_interactive/wheel_of_time.gif','www.wheeloftime.com',99.99,'20000302',462,10.00,1,1);
-INSERT INTO products VALUES (24,'Disciples: Sacred Lands','A new age is dawning...<br><br>Enter the realm of the Sacred Lands, where the dawn of a New Age has set in motion the most momentous of wars. As the prophecies long foretold, four races now clash with swords and sorcery in a desperate bid to control the destiny of their gods. Take on the quest as a champion of the Empire, the Mountain Clans, the Legions of the Damned, or the Undead Hordes and test your faith in battles of brute force, spellbinding magic and acts of guile. Slay demons, vanquish giants and combat merciless forces of the dead and undead. But to ensure the salvation of your god, the hero within must evolve.<br><br>The day of reckoning has come... and only the chosen will survive.',17,'PC-DISC','images/gt_interactive/disciples.gif','',90.00,'20000302',457,8.00,1,1);
-INSERT INTO products VALUES (25,'Microsoft Internet Keyboard PS/2','The Internet Keyboard has 10 Hot Keys on a comfortable standard keyboard design that also includes a detachable palm rest. The Hot Keys allow you to browse the web, or check e-mail directly from your keyboard. The IntelliType Pro software also allows you to customize your hot keys - make the Internet Keyboard work the way you want it to!',16,'MSINTKB','images/microsoft/intkeyboardps2.gif','',69.99,'20000302',769,8.00,1,1);
-INSERT INTO products VALUES (26,'Microsoft IntelliMouse Explorer PS2/USB','Microsoft introduces its most advanced mouse, the IntelliMouse Explorer! IntelliMouse Explorer features a sleek design, an industrial-silver finish, a glowing red underside and taillight, creating a style and look unlike any other mouse. IntelliMouse Explorer combines the accuracy and reliability of Microsoft IntelliEye optical tracking technology, the convenience of two new customizable function buttons, the efficiency of the scrolling wheel and the comfort of expert ergonomic design. All these great features make this the best mouse for the PC!',10,'MSIMEXP','images/microsoft/imexplorer.gif','www.microsoft.com/mouse/explorer.htm',64.95,'20000302',1946,8.00,1,1);
-INSERT INTO products VALUES (27,'Hewlett Packard LaserJet 1100Xi','HP has always set the pace in laser printing technology. The new generation HP LaserJet 1100 series sets another impressive pace, delivering a stunning 8 pages per minute print speed. The 600 dpi print resolution with HP\'s Resolution Enhancement technology (REt) makes every document more professional.<br><br>Enhanced print speed and laser quality results are just the beginning. With 2MB standard memory, HP LaserJet 1100xi users will be able to print increasingly complex pages. Memory can be increased to 18MB to tackle even more complex documents with ease. The HP LaserJet 1100xi supports key operating systems including Windows 3.1, 3.11, 95, 98, NT 4.0, OS/2 and DOS. Network compatibility available via the optional HP JetDirect External Print Servers.<br><br>HP LaserJet 1100xi also features The Document Builder for the Web Era from Trellix Corp. (featuring software to create Web documents).',8,'HPLJ1100XI','images/hewlett_packard/lj1100xi.gif','www.pandi.hp.com/pandi-db/prodinfo.main?product=laserjet1100',499.99,'20000302',1574,45.00,1,1);
-
-#
-# Table structure for table 'products_attributes'
-#
-
-CREATE TABLE products_attributes (
-  products_attributes_id int(5) NOT NULL auto_increment,
-  products_id int(5) NOT NULL,
-  options_id int(5) NOT NULL,
-  options_values_id int(5) NOT NULL,
-  options_values_price decimal(8,2) NOT NULL,
-  price_prefix char(1) NOT NULL,
-  PRIMARY KEY (products_attributes_id)
-);
-
-#
-# Dumping data for table 'products_attributes'
-#
-
-INSERT INTO products_attributes VALUES (1,1,4,1,0.00,'+');
-INSERT INTO products_attributes VALUES (2,1,4,2,50.00,'+');
-INSERT INTO products_attributes VALUES (3,1,4,3,70.00,'+');
-INSERT INTO products_attributes VALUES (4,1,3,5,0.00,'+');
-INSERT INTO products_attributes VALUES (5,1,3,6,100.00,'+');
-INSERT INTO products_attributes VALUES (6,2,4,3,10.00,'-');
-INSERT INTO products_attributes VALUES (7,2,4,4,0.00,'+');
-INSERT INTO products_attributes VALUES (8,2,3,6,0.00,'+');
-INSERT INTO products_attributes VALUES (9,2,3,7,120.00,'+');
-INSERT INTO products_attributes VALUES (10,26,3,8,0.00,'+');
-INSERT INTO products_attributes VALUES (11,26,3,9,6.00,'+');
+INSERT INTO products VALUES (1,'G200 MMS','Reinforcing its position as a multi-monitor trailblazer, Matrox Graphics Inc. has once again developed the most flexible and highly advanced solution in the industry. Introducing the new Matrox G200 Multi-Monitor Series; the first graphics card ever to support up to four DVI digital flat panel displays on a single 8&quot; PCI board.<br><br>With continuing demand for digital flat panels in the financial workplace, the Matrox G200 MMS is the ultimate in flexible solutions. The Matrox G200 MMS also supports the new digital video interface (DVI) created by the Digital Display Working Group (DDWG) designed to ease the adoption of digital flat panels. Other configurations include composite video capture ability and onboard TV tuner, making the Matrox G200 MMS the complete solution for business needs.<br><br>Based on the award-winning MGA-G200 graphics chip, the Matrox G200 Multi-Monitor Series provides superior 2D/3D graphics acceleration to meet the demanding needs of business applications such as real-time stock quotes (Versus), live video feeds (Reuters & Bloombergs), multiple windows applications, word processing, spreadsheets and CAD.',32,'MG200MMS','images/matrox/mg200mms.gif','www.matrox.com/mga/feat_story/jun99/mms_g200.htm',299.99,'19991217',214);
+INSERT INTO products VALUES (2,'G400 32MB','<b>Dramatically Different High Performance Graphics</b><br><br>Introducing the Millennium G400 Series - a dramatically different, high performance graphics experience. Armed with the industry\'s fastest graphics chip, the Millennium G400 Series takes explosive acceleration two steps further by adding unprecedented image quality, along with the most versatile display options for all your 3D, 2D and DVD applications. As the most powerful and innovative tools in your PC\'s arsenal, the Millennium G400 Series will not only change the way you see graphics, but will revolutionize the way you use your computer.<br><br><b>Key features:</b><ul><li>New Matrox G400 256-bit DualBus graphics chip</li><li>Explosive 3D, 2D and DVD performance</li><li>DualHead Display</li><li>Superior DVD and TV output</li><li>3D Environment-Mapped Bump Mapping</li><li>Vibrant Color Quality rendering </li><li>UltraSharp DAC of up to 360 MHz</li><li>3D Rendering Array Processor</li><li>Support for 16 or 32 MB of memory</li></ul>',32,'MG400-32MB','images/matrox/mg400-32mb.gif','www.matrox.com/mga/products/mill_g400/home.htm',499.99,'19991217',205);
+INSERT INTO products VALUES (4,'The Replacement Killers','Regional Code: 2 (Japan, Europe, Middle East, South Africa).<br>Languages: English, Deutsch.<br>Subtitles: English, Deutsch, Spanish.<br>Audio: Dolby Surround 5.1.<br>Picture Format: 16:9 Wide-Screen.<br>Length: (approx) 80 minutes.<br>Other: Interactive Menus, Chapter Selection, Subtitles (more languages).',13,'DVD-RPMK','images/dvd/replacement_killers.gif','www.replacement-killers.com',42.00,'20000109',15);
+INSERT INTO products VALUES (3,'IntelliMouse Pro','Every element of IntelliMouse Pro - from its unique arched shape to the texture of the rubber grip around its base - is the product of extensive customer and ergonomic research. Microsoft\'s popular wheel control, which now allows zooming and universal scrolling functions, gives IntelliMouse Pro outstanding comfort and efficiency.',32,'MSIMPRO','images/microsoft/msimpro.gif','www.microsoft.com/products/hardware/mouse/impro/default.htm',49.99,'20000105',346);
+INSERT INTO products VALUES (5,'Blade Runner - Director\'s Cut','Regional Code: 2 (Japan, Europe, Middle East, South Africa).<br>Languages: English, Deutsch.<br>Subtitles: English, Deutsch, Spanish.<br>Audio: Dolby Surround 5.1.<br>Picture Format: 16:9 Wide-Screen.<br>Length: (approx) 112 minutes.<br>Other: Interactive Menus, Chapter Selection, Subtitles (more languages).',17,'DVD-BLDRNDC','images/dvd/blade_runner.gif','www.bladerunner.com',35.99,'20000109',217);
+INSERT INTO products VALUES (7,'You\'ve Got Mail','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch, Spanish.\r<br>\nSubtitles: English, Deutsch, Spanish, French, Nordic, Polish.\r<br>\nAudio: Dolby Digital 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 115 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-YGEM','images/dvd/youve_got_mail.gif','www.youvegotemail.com',34.99,'20000115',94);
+INSERT INTO products VALUES (6,'The Matrix','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch.\r<br>\nAudio: Dolby Surround.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 131 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Making Of.',10,'DVD-MATR','images/dvd/the_matrix.gif','www.thematrix.com',39.99,'20000115',443);
+INSERT INTO products VALUES (8,'A Bug\'s Life','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Digital 5.1 / Dobly Surround Stereo.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 91 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-ABUG','images/dvd/a_bugs_life.gif','www.abugslife.com',35.99,'20000115',120);
+INSERT INTO products VALUES (9,'Under Siege','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 98 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-UNSG','images/dvd/under_siege.gif','',29.99,'20000115',11);
+INSERT INTO products VALUES (10,'Under Siege 2 - Dark Territory','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 98 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-UNSG2','images/dvd/under_siege2.gif','',29.99,'20000115',15);
+INSERT INTO products VALUES (11,'Fire Down Below','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 100 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-FDBL','images/dvd/fire_down_below.gif','',29.99,'20000115',13);
+INSERT INTO products VALUES (12,'Die Hard With A Vengeance','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 122 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-DHWV','images/dvd/die_hard_3.gif','',39.99,'20000115',83);
+INSERT INTO products VALUES (13,'Lethal Weapon','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 100 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-LTWP','images/dvd/lethal_weapon.gif','',34.99,'20000115',55);
+INSERT INTO products VALUES (14,'Red Corner','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 117 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-REDC','images/dvd/red_corner.gif','',32.00,'20000115',32);
+INSERT INTO products VALUES (15,'Frantic','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 115 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-FRAN','images/dvd/frantic.gif','',35.00,'20000115',37);
+INSERT INTO products VALUES (16,'Courage Under Fire','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 112 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-CUFI','images/dvd/courage_under_fire.gif','',38.99,'20000115',297);
+INSERT INTO products VALUES (17,'Speed','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 112 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-SPEED','images/dvd/speed.gif','',39.99,'20000115',48);
+INSERT INTO products VALUES (18,'Speed 2: Cruise Control','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 120 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-SPEED2','images/dvd/speed_2.gif','',42.00,'20000115',58);
+INSERT INTO products VALUES (19,'There\'s Something About Mary','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 114 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-TSAB','images/dvd/theres_something_about_mary.gif','',49.99,'20000115',180);
+INSERT INTO products VALUES (20,'Beloved','Regional Code: 2 (Japan, Europe, Middle East, South Africa).\r<br>\nLanguages: English, Deutsch.\r<br>\nSubtitles: English, Deutsch, Spanish.\r<br>\nAudio: Dolby Surround 5.1.\r<br>\nPicture Format: 16:9 Wide-Screen.\r<br>\nLength: (approx) 164 minutes.\r<br>\nOther: Interactive Menus, Chapter Selection, Subtitles (more languages).',10,'DVD-BELOVED','images/dvd/beloved.gif','',54.99,'20000115',53);
+INSERT INTO products VALUES (21,'SWAT 3: Close Quarters Battle','<b>Windows 95/98</b><br><br>211 in progress with shots fired. Officer down. Armed suspects with hostages. Respond Code 3! Los Angles, 2005, In the next seven days, representatives from every nation around the world will converge on Las Angles to witness the signing of the United Nations Nuclear Abolishment Treaty. The protection of these dignitaries falls on the shoulders of one organization, LAPD SWAT. As part of this elite tactical organization, you and your team have the weapons and all the training necessary to protect, to serve, and \"When needed\" to use deadly force to keep the peace. It takes more than weapons to make it through each mission. Your arsenal includes C2 charges, flashbangs, tactical grenades. opti-Wand mini-video cameras, and other devices critical to meeting your objectives and keeping your men free of injury. Uncompromised Duty, Honor and Valor!',16,'PC-SWAT3','images/sierra/swat_3.gif','www.swat3.com',79.99,'20000302',162);
+INSERT INTO products VALUES (22,'Unreal Tournament','From the creators of the best-selling Unreal, comes Unreal Tournament. A new kind of single player experience. A ruthless multiplayer revolution.<br><br>This stand-alone game showcases completely new team-based gameplay, groundbreaking multi-faceted single player action or dynamic multi-player mayhem. It\'s a fight to the finish for the title of Unreal Grand Master in the gladiatorial arena. A single player experience like no other! Guide your team of \'bots\' (virtual teamates) against the hardest criminals in the galaxy for the ultimate title - the Unreal Grand Master.',13,'PC-UNTM','images/gt_interactive/unreal_tournament.gif','www.unrealtournament.net',89.99,'20000302',502);
+INSERT INTO products VALUES (23,'The Wheel Of Time','The world in which The Wheel of Time takes place is lifted directly out of Jordan\'s pages; it\'s huge and consists of many different environments. How you navigate the world will depend largely on which game - single player or multipayer - you\'re playing. The single player experience, with a few exceptions, will see Elayna traversing the world mainly by foot (with a couple notable exceptions). In the multiplayer experience, your character will have more access to travel via Ter\'angreal, Portal Stones, and the Ways. However you move around, though, you\'ll quickly discover that means of locomotion can easily become the least of the your worries...<br><br>During your travels, you quickly discover that four locations are crucial to your success in the game. Not surprisingly, these locations are the homes of The Wheel of Time\'s main characters. Some of these places are ripped directly from the pages of Jordan\'s books, made flesh with Legend\'s unparalleled pixel-pushing ways. Other places are specific to the game, conceived and executed with the intent of expanding this game world even further. Either way, they provide a backdrop for some of the most intense first person action and strategy you\'ll have this year.',16,'PC-TWOF','images/gt_interactive/wheel_of_time.gif','www.wheeloftime.com',99.99,'20000302',462);
+INSERT INTO products VALUES (24,'Disciples: Sacred Lands','A new age is dawning...<br><br>Enter the realm of the Sacred Lands, where the dawn of a New Age has set in motion the most momentous of wars. As the prophecies long foretold, four races now clash with swords and sorcery in a desperate bid to control the destiny of their gods. Take on the quest as a champion of the Empire, the Mountain Clans, the Legions of the Damned, or the Undead Hordes and test your faith in battles of brute force, spellbinding magic and acts of guile. Slay demons, vanquish giants and combat merciless forces of the dead and undead. But to ensure the salvation of your god, the hero within must evolve.<br><br>The day of reckoning has come... and only the chosen will survive.',17,'PC-DISC','images/gt_interactive/disciples.gif','',90.00,'20000302',457);
+INSERT INTO products VALUES (25,'Internet Keyboard PS/2','The Internet Keyboard has 10 Hot Keys on a comfortable standard keyboard design that also includes a detachable palm rest. The Hot Keys allow you to browse the web, or check e-mail directly from your keyboard. The IntelliType Pro software also allows you to customize your hot keys - make the Internet Keyboard work the way you want it to!',16,'MSINTKB','images/microsoft/intkeyboardps2.gif','',69.99,'20000302',769);
+INSERT INTO products VALUES (26,'IntelliMouse Explorer PS2/USB','Microsoft introduces its most advanced mouse, the IntelliMouse Explorer! IntelliMouse Explorer features a sleek design, an industrial-silver finish, a glowing red underside and taillight, creating a style and look unlike any other mouse. IntelliMouse Explorer combines the accuracy and reliability of Microsoft IntelliEye optical tracking technology, the convenience of two new customizable function buttons, the efficiency of the scrolling wheel and the comfort of expert ergonomic design. All these great features make this the best mouse for the PC!',10,'MSIMEXP','images/microsoft/imexplorer.gif','www.microsoft.com/mouse/explorer.htm',64.95,'20000302',1942);
+INSERT INTO products VALUES (27,'LaserJet 1100Xi','HP has always set the pace in laser printing technology. The new generation HP LaserJet 1100 series sets another impressive pace, delivering a stunning 8 pages per minute print speed. The 600 dpi print resolution with HP\'s Resolution Enhancement technology (REt) makes every document more professional.<br><br>Enhanced print speed and laser quality results are just the beginning. With 2MB standard memory, HP LaserJet 1100xi users will be able to print increasingly complex pages. Memory can be increased to 18MB to tackle even more complex documents with ease. The HP LaserJet 1100xi supports key operating systems including Windows 3.1, 3.11, 95, 98, NT 4.0, OS/2 and DOS. Network compatibility available via the optional HP JetDirect External Print Servers.<br><br>HP LaserJet 1100xi also features The Document Builder for the Web Era from Trellix Corp. (featuring software to create Web documents).',8,'HPLJ1100XI','images/hewlett_packard/lj1100xi.gif','www.pandi.hp.com/pandi-db/prodinfo.main?product=laserjet1100',499.99,'20000302',1574);
 
 #
 # Table structure for table 'products_expected'
 #
-
 CREATE TABLE products_expected (
-  products_expected_id int(5) NOT NULL auto_increment,
-  products_name varchar(255) NOT NULL,
+  products_expected_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  products_name varchar(255) DEFAULT '' NOT NULL,
   date_expected varchar(8),
   PRIMARY KEY (products_expected_id)
 );
@@ -785,123 +364,12 @@ INSERT INTO products_expected VALUES (2,'Alien Triology (Warner)','20000317');
 INSERT INTO products_expected VALUES (3,'American Pie (Warner)','20000317');
 
 #
-# Table structure for table 'products_options'
-#
-
-CREATE TABLE products_options (
-  products_options_id int(5) NOT NULL auto_increment,
-  products_options_name varchar(32) NOT NULL,
-  PRIMARY KEY (products_options_id)
-);
-
-#
-# Dumping data for table 'products_options'
-#
-
-INSERT INTO products_options VALUES (1,'Color');
-INSERT INTO products_options VALUES (2,'Size');
-INSERT INTO products_options VALUES (3,'Model');
-INSERT INTO products_options VALUES (4,'Memory');
-
-#
-# Table structure for table 'products_options_values'
-#
-
-CREATE TABLE products_options_values (
-  products_options_values_id int(5) NOT NULL auto_increment,
-  products_options_values_name varchar(64) NOT NULL,
-  PRIMARY KEY (products_options_values_id)
-);
-
-#
-# Dumping data for table 'products_options_values'
-#
-
-INSERT INTO products_options_values VALUES (1,'4 mb');
-INSERT INTO products_options_values VALUES (2,'8 mb');
-INSERT INTO products_options_values VALUES (3,'16 mb');
-INSERT INTO products_options_values VALUES (4,'32 mb');
-INSERT INTO products_options_values VALUES (5,'Value');
-INSERT INTO products_options_values VALUES (6,'Premium');
-INSERT INTO products_options_values VALUES (7,'Deluxe');
-INSERT INTO products_options_values VALUES (8,'PS/2');
-INSERT INTO products_options_values VALUES (9,'USB');
-
-#
-# Table structure for table 'products_options_values_to_products_options'
-#
-
-CREATE TABLE products_options_values_to_products_options (
-  products_options_values_to_products_options_id int(5) NOT NULL auto_increment,
-  products_options_id int(5) NOT NULL,
-  products_options_values_id int(5) NOT NULL,
-  PRIMARY KEY (products_options_values_to_products_options_id)
-);
-
-#
-# Dumping data for table 'products_options_values_to_products_options'
-#
-
-INSERT INTO products_options_values_to_products_options VALUES (1,4,1);
-INSERT INTO products_options_values_to_products_options VALUES (2,4,2);
-INSERT INTO products_options_values_to_products_options VALUES (3,4,3);
-INSERT INTO products_options_values_to_products_options VALUES (4,4,4);
-INSERT INTO products_options_values_to_products_options VALUES (5,3,5);
-INSERT INTO products_options_values_to_products_options VALUES (6,3,6);
-INSERT INTO products_options_values_to_products_options VALUES (7,3,7);
-INSERT INTO products_options_values_to_products_options VALUES (8,3,8);
-INSERT INTO products_options_values_to_products_options VALUES (9,3,9);
-
-#
-# Table structure for table 'products_to_categories'
-#
-
-CREATE TABLE products_to_categories (
-  products_id int(5) NOT NULL auto_increment,
-  categories_id int(5) NOT NULL,
-  PRIMARY KEY (products_id,categories_id)
-);
-
-#
-# Dumping data for table 'products_to_categories'
-#
-
-INSERT INTO products_to_categories VALUES (1,4);
-INSERT INTO products_to_categories VALUES (2,4);
-INSERT INTO products_to_categories VALUES (3,9);
-INSERT INTO products_to_categories VALUES (4,10);
-INSERT INTO products_to_categories VALUES (5,11);
-INSERT INTO products_to_categories VALUES (6,10);
-INSERT INTO products_to_categories VALUES (7,12);
-INSERT INTO products_to_categories VALUES (8,13);
-INSERT INTO products_to_categories VALUES (9,10);
-INSERT INTO products_to_categories VALUES (10,10);
-INSERT INTO products_to_categories VALUES (11,10);
-INSERT INTO products_to_categories VALUES (12,10);
-INSERT INTO products_to_categories VALUES (13,10);
-INSERT INTO products_to_categories VALUES (14,15);
-INSERT INTO products_to_categories VALUES (15,14);
-INSERT INTO products_to_categories VALUES (16,15);
-INSERT INTO products_to_categories VALUES (17,10);
-INSERT INTO products_to_categories VALUES (18,10);
-INSERT INTO products_to_categories VALUES (19,12);
-INSERT INTO products_to_categories VALUES (20,15);
-INSERT INTO products_to_categories VALUES (21,18);
-INSERT INTO products_to_categories VALUES (22,19);
-INSERT INTO products_to_categories VALUES (23,20);
-INSERT INTO products_to_categories VALUES (24,20);
-INSERT INTO products_to_categories VALUES (25,8);
-INSERT INTO products_to_categories VALUES (26,9);
-INSERT INTO products_to_categories VALUES (27,5);
-
-#
 # Table structure for table 'products_to_manufacturers'
 #
-
 CREATE TABLE products_to_manufacturers (
-  products_to_manufacturers_id int(5) NOT NULL auto_increment,
-  products_id int(5) NOT NULL,
-  manufacturers_id int(5) NOT NULL,
+  products_to_manufacturers_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  manufacturers_id int(5) DEFAULT '0' NOT NULL,
   PRIMARY KEY (products_to_manufacturers_id)
 );
 
@@ -938,11 +406,52 @@ INSERT INTO products_to_manufacturers VALUES (26,26,2);
 INSERT INTO products_to_manufacturers VALUES (27,27,9);
 
 #
-# Table structure for table 'reviews'
+# Table structure for table 'products_to_subcategories'
+#
+CREATE TABLE products_to_subcategories (
+  products_to_subcategories_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  subcategories_id int(5) DEFAULT '0' NOT NULL,
+  PRIMARY KEY (products_to_subcategories_id)
+);
+
+#
+# Dumping data for table 'products_to_subcategories'
 #
 
+INSERT INTO products_to_subcategories VALUES (1,1,1);
+INSERT INTO products_to_subcategories VALUES (2,2,1);
+INSERT INTO products_to_subcategories VALUES (3,3,6);
+INSERT INTO products_to_subcategories VALUES (4,4,7);
+INSERT INTO products_to_subcategories VALUES (5,5,8);
+INSERT INTO products_to_subcategories VALUES (6,6,7);
+INSERT INTO products_to_subcategories VALUES (7,7,9);
+INSERT INTO products_to_subcategories VALUES (8,8,10);
+INSERT INTO products_to_subcategories VALUES (9,9,7);
+INSERT INTO products_to_subcategories VALUES (10,10,7);
+INSERT INTO products_to_subcategories VALUES (11,11,7);
+INSERT INTO products_to_subcategories VALUES (12,12,7);
+INSERT INTO products_to_subcategories VALUES (13,13,7);
+INSERT INTO products_to_subcategories VALUES (14,14,12);
+INSERT INTO products_to_subcategories VALUES (15,15,11);
+INSERT INTO products_to_subcategories VALUES (16,16,12);
+INSERT INTO products_to_subcategories VALUES (17,17,7);
+INSERT INTO products_to_subcategories VALUES (18,18,7);
+INSERT INTO products_to_subcategories VALUES (19,19,9);
+INSERT INTO products_to_subcategories VALUES (20,20,12);
+INSERT INTO products_to_subcategories VALUES (21,21,15);
+INSERT INTO products_to_subcategories VALUES (22,22,16);
+INSERT INTO products_to_subcategories VALUES (23,23,17);
+INSERT INTO products_to_subcategories VALUES (24,24,17);
+INSERT INTO products_to_subcategories VALUES (25,25,5);
+INSERT INTO products_to_subcategories VALUES (26,26,6);
+INSERT INTO products_to_subcategories VALUES (27,27,2);
+
+#
+# Table structure for table 'reviews'
+#
 CREATE TABLE reviews (
-  reviews_id int(5) NOT NULL auto_increment,
+  reviews_id int(5) DEFAULT '0' NOT NULL auto_increment,
   reviews_text text NOT NULL,
   reviews_rating int(1),
   PRIMARY KEY (reviews_id)
@@ -957,12 +466,11 @@ INSERT INTO reviews VALUES (1,'this has to be one of the funniest movies release
 #
 # Table structure for table 'reviews_extra'
 #
-
 CREATE TABLE reviews_extra (
-  reviews_id int(5) NOT NULL,
-  products_id int(5) NOT NULL,
-  customers_id int(5) NOT NULL,
-  date_added char(8) NOT NULL,
+  reviews_id int(5) DEFAULT '0' NOT NULL,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  customers_id int(5) DEFAULT '0' NOT NULL,
+  date_added char(8) DEFAULT '' NOT NULL,
   reviews_read int(5)
 );
 
@@ -975,11 +483,10 @@ INSERT INTO reviews_extra VALUES (1,19,1,'20000312',56);
 #
 # Table structure for table 'specials'
 #
-
 CREATE TABLE specials (
-  specials_id int(5) NOT NULL auto_increment,
-  products_id int(5) NOT NULL,
-  specials_new_products_price decimal(8,2) NOT NULL,
+  specials_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  products_id int(5) DEFAULT '0' NOT NULL,
+  specials_new_products_price decimal(8,2) DEFAULT '0.00' NOT NULL,
   specials_date_added char(8),
   PRIMARY KEY (specials_id)
 );
@@ -994,48 +501,67 @@ INSERT INTO specials VALUES (3,6,30.00,'20000115');
 INSERT INTO specials VALUES (4,16,29.99,'20000217');
 
 #
-# Table structure for table 'zones'
+# Table structure for table 'subcategories'
 #
-CREATE TABLE zones (
-  zone_id int(5) NOT NULL auto_increment,
-  zone_country_id int(5) NOT NULL,
-  zone_code varchar(5) NOT NULL,
-  zone_name varchar(32) NOT NULL,
-  PRIMARY KEY (zone_id)
+CREATE TABLE subcategories (
+  subcategories_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  subcategories_name varchar(32) DEFAULT '' NOT NULL,
+  subcategories_image varchar(64),
+  PRIMARY KEY (subcategories_id),
+  KEY subcategories_name (subcategories_name)
 );
 
 #
-# Dumping data for table 'zones'
+# Dumping data for table 'subcategories'
 #
 
-#
-# Table structure for table 'tax_class'
-#
+INSERT INTO subcategories VALUES (1,'Graphic Cards','images/subcategory_graphic_cards.gif');
+INSERT INTO subcategories VALUES (2,'Printers','images/subcategory_printers.gif');
+INSERT INTO subcategories VALUES (3,'Monitors','images/subcategory_monitors.gif');
+INSERT INTO subcategories VALUES (4,'Speakers','images/subcategory_speakers.gif');
+INSERT INTO subcategories VALUES (5,'Keyboards','images/subcategory_keyboards.gif');
+INSERT INTO subcategories VALUES (6,'Mice','images/subcategory_mice.gif');
+INSERT INTO subcategories VALUES (7,'Action','images/subcategory_action.gif');
+INSERT INTO subcategories VALUES (8,'Science Fiction','images/subcategory_science_fiction.gif');
+INSERT INTO subcategories VALUES (9,'Comedy','images/subcategory_comedy.gif');
+INSERT INTO subcategories VALUES (10,'Cartoons','images/subcategory_cartoons.gif');
+INSERT INTO subcategories VALUES (11,'Thriller','images/subcategory_thriller.gif');
+INSERT INTO subcategories VALUES (12,'Drama','images/subcategory_drama.gif');
+INSERT INTO subcategories VALUES (13,'Memory','images/subcategory_memory.gif');
+INSERT INTO subcategories VALUES (14,'CDROM Drives','images/subcategory_cdrom_drives.gif');
+INSERT INTO subcategories VALUES (15,'Simulation','images/subcategory_simulation.gif');
+INSERT INTO subcategories VALUES (16,'Action','images/subcategory_action_games.gif');
+INSERT INTO subcategories VALUES (17,'Strategy','images/subcategory_strategy.gif');
 
-CREATE TABLE tax_class (
-  tax_class_id int(5) NOT NULL auto_increment,
-  tax_class_title varchar(32) NOT NULL,
-  tax_class_description varchar(255) NOT NULL,
-  last_modified timestamp(14) NULL,
-  date_added timestamp(14) NOT NULL,
-  PRIMARY KEY (tax_class_id)
+#
+# Table structure for table 'subcategories_to_category'
+#
+CREATE TABLE subcategories_to_category (
+  subcategories_to_category_id int(5) DEFAULT '0' NOT NULL auto_increment,
+  subcategories_id int(5) DEFAULT '0' NOT NULL,
+  category_top_id int(5) DEFAULT '0' NOT NULL,
+  PRIMARY KEY (subcategories_to_category_id)
 );
 
 #
-# Dumping data for table 'tax_class'
+# Dumping data for table 'subcategories_to_category'
 #
 
-#
-# Table structure for table 'tax_rates'
-#
+INSERT INTO subcategories_to_category VALUES (1,1,1);
+INSERT INTO subcategories_to_category VALUES (2,2,1);
+INSERT INTO subcategories_to_category VALUES (3,3,1);
+INSERT INTO subcategories_to_category VALUES (4,4,1);
+INSERT INTO subcategories_to_category VALUES (5,5,1);
+INSERT INTO subcategories_to_category VALUES (6,6,1);
+INSERT INTO subcategories_to_category VALUES (7,7,3);
+INSERT INTO subcategories_to_category VALUES (8,8,3);
+INSERT INTO subcategories_to_category VALUES (9,9,3);
+INSERT INTO subcategories_to_category VALUES (10,10,3);
+INSERT INTO subcategories_to_category VALUES (11,11,3);
+INSERT INTO subcategories_to_category VALUES (12,12,3);
+INSERT INTO subcategories_to_category VALUES (13,13,1);
+INSERT INTO subcategories_to_category VALUES (14,14,1);
+INSERT INTO subcategories_to_category VALUES (15,15,2);
+INSERT INTO subcategories_to_category VALUES (16,16,2);
+INSERT INTO subcategories_to_category VALUES (17,17,2);
 
-CREATE TABLE tax_rates (
-  tax_rates_id int(5) NOT NULL auto_increment,
-  tax_zone_id int(5) NOT NULL,
-  tax_class_id int(5) NOT NULL,
-  tax_rate decimal(7,4) NOT NULL,
-  tax_description varchar(255) NOT NULL,
-  last_modified timestamp(14) NULL,
-  date_added timestamp(14) NOT NULL,
-  PRIMARY KEY (tax_rates_id)
-);
