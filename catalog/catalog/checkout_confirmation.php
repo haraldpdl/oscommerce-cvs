@@ -52,7 +52,7 @@
         <td><?=tep_black_line();?></td>
       </tr></table>
 <? 
-   if ($cc_val == '1') {
+   if ($cc_val == '1' || $HTTP_POST_VARS['payment'] == 'cod') {
 ?>
    <form name="checkout_confirmation" method="post" action="<?=tep_href_link(FILENAME_CHECKOUT_PROCESS, '', 'SSL');?>">
 <?
