@@ -1,38 +1,48 @@
 <?
+  if (file_exists('includes/local/configure.php')) {
+    include('includes/local/configure.php');
+    if ((!defined(CONFIGURE_STATUS_COMPLETED)) && (CONFIGURE_STATUS_COMPLETED != '1')) { // File not read properly
+       die('File configure.php was not found or was improperly formatted, contact webmaster of this domain.<br>The configuration file in catalog/includes/local/configure.php was not properly formatted.<br>&nbsp;<br>Please add the following to that file:<br>&nbsp;<br>define(\'CONFIGURE_STATUS_COMPLETED\', \'1\');');
+    }
+  }
 // define our webserver variables
   define('HTTP_SERVER', 'http://exchange');
   define('HTTPS_SERVER', 'https://exchange');
   define('ENABLE_SSL', 1); // ssl server enable(1)/disable(0)
   define('DIR_SERVER_ROOT', '/usr/local/apache/');
+  define('DIR_LOGS', DIR_SERVER_ROOT . 'logs/');
   define('DIR_CATALOG', '/catalog/');
-  define('DIR_IMAGES', '/catalog/images/');
+  define('DIR_IMAGES', '/catalog/images/'); // from webserver
+  define('DIR_IMAGES_PHYSICAL', '/usr/local/apache/htdocs/'); // 'images/' is hardcoded in the database .. all these paths will later fixed for a better structure..!!
   define('DIR_INCLUDES', 'includes/');
   define('DIR_BOXES', DIR_INCLUDES . 'boxes/');
   define('DIR_FUNCTIONS', DIR_INCLUDES . 'functions/');
+  define('DIR_CLASSES', DIR_INCLUDES . 'classes/');
   define('DIR_MODULES', DIR_INCLUDES . 'modules/');
   define('DIR_LANGUAGES', DIR_INCLUDES . 'languages/');
 
-  define('STORE_NAME', 'The Exchange Project');
-  define('STORE_OWNER', 'Harald Ponce de Leon');
-  define('STORE_OWNER_EMAIL_ADDRESS', 'hpdl@theexchangeproject.org');
-  define('EMAIL_FROM', 'Harald Ponce de Leon <hpdl@theexchangeproject.org>');
+// who to send order confirmation emails to.. there is always one being sent to the customer, so there
+// is no need to add their address to the following constant..
+// use comma's to separate email addresses (as in the example)
+//  define('SEND_EXTRA_ORDER_EMAILS_TO', 'root <root@localhost>, root <root@localhost>');
 
-  define('EXIT_AFTER_REDIRECT', 0); // if enabled, the parse time will not store its time after the header(location) redirect - used with tep_exit();
-  define('STORE_PAGE_PARSE_TIME', 1);
-  define('STORE_PAGE_PARSE_TIME_LOG', DIR_SERVER_ROOT . 'logs/exchange/parse_time_log');
+  define('EXIT_AFTER_REDIRECT', 1); // if enabled, the parse time will not store its time after the header(location) redirect - used with tep_exit();
+  define('STORE_PAGE_PARSE_TIME', 1); // store the time it takes to parse a page
+  define('STORE_PAGE_PARSE_TIME_LOG', DIR_LOGS . 'exchange/parse_time_log');
 
   define('STORE_PARSE_DATE_TIME_FORMAT', '%d/%m/%Y %H:%M:%S');
   if (STORE_PAGE_PARSE_TIME == '1') {
     $parse_start_time = microtime();
   }
+  define('STORE_DB_TRANSACTIONS', 0);
 
-// define how the session functions will be used
-  $include_file = DIR_FUNCTIONS . 'sessions.php';  include(DIR_INCLUDES . 'include_once.php');
-
-// lets start our session
-  tep_session_start();
+// enable this under PHP3
+  define('REPAIR_BROKEN_CART', 0);
 
 // define the filenames used in the project
+  define('FILENAME_NEW_PRODUCTS', 'new_products.php'); // This is the middle of default.php (found in modules)
+  define('FILENAME_UPCOMING_PRODUCTS', 'upcoming_products.php'); // This is the bottom of default.php (found in modules)
+  define('FILENAME_ALSO_PURCHASED_PRODUCTS', 'also_purchased_products.php'); // This is the bottom of product_info.php (found in modules)
   define('FILENAME_ACCOUNT', 'account.php');
   define('FILENAME_ACCOUNT_EDIT', 'account_edit.php');
   define('FILENAME_ACCOUNT_EDIT_PROCESS', 'account_edit_process.php');
@@ -40,6 +50,8 @@
   define('FILENAME_ACCOUNT_HISTORY_INFO', 'account_history_info.php');
   define('FILENAME_ADDRESS_BOOK', 'address_book.php');
   define('FILENAME_ADDRESS_BOOK_PROCESS', 'address_book_process.php');
+  define('FILENAME_ADVANCED_SEARCH', 'advanced_search.php');
+  define('FILENAME_ADVANCED_SEARCH_RESULT', 'advanced_search_result.php');
   define('FILENAME_CHECKOUT', 'checkout.php');
   define('FILENAME_CHECKOUT_ADDRESS', 'checkout_address.php');
   define('FILENAME_CHECKOUT_CONFIRMATION', 'checkout_confirmation.php');
@@ -55,7 +67,6 @@
   define('FILENAME_LOGOFF', 'logoff.php');
   define('FILENAME_PASSWORD_FORGOTTEN', 'password_forgotten.php');
   define('FILENAME_PRODUCT_INFO', 'product_info.php');
-  define('FILENAME_PRODUCT_LIST', 'product_list.php');
   define('FILENAME_PRODUCT_REVIEWS', 'product_reviews.php');
   define('FILENAME_PRODUCT_REVIEWS_INFO', 'product_reviews_info.php');
   define('FILENAME_PRODUCT_REVIEWS_WRITE', 'product_reviews_write.php');
@@ -63,40 +74,19 @@
   define('FILENAME_SEARCH', 'search.php');
   define('FILENAME_SHOPPING_CART', 'shopping_cart.php');
   define('FILENAME_SPECIALS', 'specials.php');
+  define('FILENAME_PASSWORD_CRYPT', 'password_funcs.php');
 
 // define our database connection
   define('DB_SERVER', 'exchange');
   define('DB_SERVER_USERNAME', 'mysql');
   define('DB_SERVER_PASSWORD', '');
   define('DB_DATABASE', 'catalog');
-
-// include the database functions
-  $include_file = DIR_FUNCTIONS . 'database.php';  include(DIR_INCLUDES . 'include_once.php');
-
-// make a connection to the database... now
-  tep_db_connect() or die('Unable to connect to database server!');
-
-// define our general functions used application-wide
-  $include_file = DIR_FUNCTIONS . 'general.php'; include(DIR_INCLUDES . 'include_once.php');
+  define('USE_PCONNECT', 1);
 
 // customization for the design layout
+  define('IMAGE_REQUIRED', 1); // should product images be necessary
   define('TAX_VALUE', 16); // propducts tax
   define('BOX_WIDTH', 125); // how wide the boxes should be in pixels (default: 125)
-  define('MAX_ADDRESS_BOOK_ENTRIES', 5);
-  define('MAX_DISPLAY_SEARCH_RESULTS', 30);
-  define('MAX_DISPLAY_SPECIAL_PRODUCTS', 9);
-  define('MAX_DISPLAY_NEW_PRODUCTS', 9); // used when user has chosen a category, how many new products are shown
-  define('MAX_DISPLAY_UPCOMING_PRODUCTS', 10); // how many upcoming products should be displayed on the main page
-  define('MAX_DISPLAY_NEW_REVIEWS', 6);
-  define('MAX_RANDOM_SELECT_REVIEWS', 10); // how many records to select from to choose one random product review (default: 10)
-  define('MAX_RANDOM_SELECT_NEW', 10); // how many records to select from to choose one random new product to display (default: 10)
-  define('MAX_RANDOM_SELECT_SPECIALS', 10); // how many records to select from to choose one random product special to display (default: 10)
-  define('SMALL_IMAGE_WIDTH', 100); // the width in pixels of small images (default: 100);
-  define('SMALL_IMAGE_HEIGHT', 80); // the height in pixels of small images (default: 80);
-  define('HEADING_IMAGE_WIDTH', 85);
-  define('HEADING_IMAGE_HEIGHT', 60);
-  define('SUBCATEGORY_IMAGE_WIDTH', 100);
-  define('SUBCATEGORY_IMAGE_HEIGHT', 57);
 
   define('HEADER_BACKGROUND_COLOR', '#AABBDD');
   define('HEADER_NAVIGATION_BAR_BACKGROUND_COLOR', '#000000');
@@ -114,6 +104,7 @@
   define('BOX_HEADING_FONT_COLOR', '#000000');
   define('BOX_HEADING_FONT_SIZE', '2');
   define('BOX_CONTENT_BACKGROUND_COLOR', '#FFFFFF');
+  define('BOX_CONTENT_HIGHLIGHT_COLOR', '#FFFF33');     // use in best_sellers.php
   define('BOX_CONTENT_FONT_FACE', 'Verdana, Arial');
   define('BOX_CONTENT_FONT_COLOR', '#000000');
   define('BOX_CONTENT_FONT_SIZE', '1');
@@ -160,30 +151,97 @@
   define('VALUE_FONT_SIZE', 2);
   define('VALUE_FONT_COLOR', '#000000');
 
-// minimum length of text field values accepted
-  define('ENTRY_FIRST_NAME_MIN_LENGTH', 3);
-  define('ENTRY_LAST_NAME_MIN_LENGTH', 3);
-  define('ENTRY_DOB_MIN_LENGTH', 10);
-  define('ENTRY_EMAIL_ADDRESS_MIN_LENGTH', 6);
-  define('ENTRY_STREET_ADDRESS_MIN_LENGTH', 5);
-  define('ENTRY_POSTCODE_MIN_LENGTH', 4);
-  define('ENTRY_CITY_MIN_LENGTH', 4);
-  define('ENTRY_COUNTRY_MIN_LENGTH', 3);
-  define('ENTRY_TELEPHONE_MIN_LENGTH', 3);
-  define('ENTRY_PASSWORD_MIN_LENGTH', 5);
+// set to "1" if extended email check function should be used
+// If you're testing locally and your webserver has no possibility to query 
+// a dns server you should set this to "0" !
+  define('ENTRY_EMAIL_ADDRESS_CHECK', 1); 
 
-  define('ADDRESS_BOOK_FIRST_NAME_MIN_LENGTH', 3);
-  define('ADDRESS_BOOK_LAST_NAME_MIN_LENGTH', 3);
-  define('ADDRESS_BOOK_STREET_ADDRESS_MIN_LENGTH', 5);
-  define('ADDRESS_BOOK_POST_CODE_MIN_LENGTH', 4);
-  define('ADDRESS_BOOK_CITY_MIN_LENGTH', 4);
-  define('ADDRESS_BOOK_COUNTRY_MIN_LENGTH', 3);
+// Control what fields of the customer table are used
+  define('ACCOUNT_GENDER', 1);
+  define('ACCOUNT_DOB', 1);
+  define('ACCOUNT_SUBURB', 1);
+  define('ACCOUNT_STATE', 1);
 
-  define('CC_OWNER_MIN_LENGTH', 3);
-  define('CC_NUMBER_MIN_LENGTH', 10);
-  define('CC_EXPIRY_MIN_LENGTH', 4);
+// Shipping Options
+  define('SHIPPING_FREE', 1);
+  define('SHIPPING_MODEL', 0);
+  define('SHIPPING_NONE', 0); // Shipping Models
+  define('SHIPPING_UPS', 1);
 
-  define('REVIEW_TEXT_MIN_LENGTH', 50);
+// Vars for UPS Shipping Model (Only really useful for USA Stores)
+  define('UPS_SPEED', "GND");
+  define('UPS_ORIGIN_ZIP', "34685");
+  define('UPS_PICKUP', "CC");
+  define('UPS_PACKAGE', "CP");
+  define('UPS_RES', "RES");
+
+// Product listing control
+  define('PRODUCT_LIST_MODEL', 0); // Make true to display Model # before Product name
+  define('PRODUCT_LIST_FILTER', 1); // Display Categories/Manufacturers Filter: 0=disable; 1=enable
+
+// Bestsellers Min/Max Controls 
+  define('MIN_DISPLAY_BESTSELLERS', 1);    // Min no. of bestsellers to display
+  define('MAX_DISPLAY_BESTSELLERS', 10);   // Max no. of bestsellers to display
+
+// Min/Max Controls for also_purchased_products.php : 'Customers who bought this product also purchased' module
+  define('MIN_DISPLAY_ALSO_PURCHASED', 1);   // Min no. of products in purchased list to qualify
+  define('MAX_DISPLAY_ALSO_PURCHASED', 5);   // Max no. of products to display
+
+// Prev/Next Navigation Bar location
+  define('PREV_NEXT_BAR_LOCATION', 2) ;    // 1 - top, 2 - bottom, 3 - both
+
+// Manufacturers box
+  define('DISPLAY_MANUFACTURERS_BOX', 1); // Manufacturers Box: 0=disable; 1=enable
+  define('DISPLAY_EMPTY_MANUFACTURERS', 1); // Display Manufacturers with no products: 0=disable; 1=enable
+
+// Rollover Effect
+  define('USE_ROLLOVER_EFFECT', 1); // Rollover Effect: 0=disable; 1=enable
+
+// Categories Box: recursive products count
+  define('SHOW_COUNTS', 1); // show category count: 0=disable; 1=enable
+  define('USE_RECURSIVE_COUNT', 1); // recursive count: 0=disable; 1=enable
+
+// include the database functions
+  $include_file = DIR_FUNCTIONS . 'database.php';  include(DIR_INCLUDES . 'include_once.php');
+
+// make a connection to the database... now
+  tep_db_connect() or die('Unable to connect to database server!');
+
+// include shopping cart class
+  $include_file = DIR_CLASSES . 'shopping_cart.php'; include(DIR_INCLUDES . 'include_once.php');
+
+// check to see if php implemented session management functions - if not, include php3/php4 compatible session class
+  if (!function_exists('session_start')) {
+    $include_file = DIR_CLASSES . 'sessions.php'; include(DIR_INCLUDES . 'include_once.php');
+  }
+
+// define how the session functions will be used
+  $include_file = DIR_FUNCTIONS . 'sessions.php';  include(DIR_INCLUDES . 'include_once.php');
+
+// lets start our session
+  tep_session_start();
+
+// we have to pre-register variables for them to keep their value. Should be fixed in the session class (PHP3).
+  if ($cart) tep_session_register('cart');
+  if ($customer_id) tep_session_register('customer_id');
+
+// Fix the cart if necesary
+  if (REPAIR_BROKEN_CART && is_object($cart) ) {
+    $broken_cart = $cart;
+    $cart = new shoppingCart;
+    $cart->unserialize($broken_cart);
+  } else {
+    if (!$cart) {
+      tep_session_register('cart');
+      $cart = new shoppingCart;
+    }
+  }
+
+// set the application parameters (can be modified through the administration tool)
+  $configuration_query = tep_db_query('select configuration_key as cfgKey, configuration_value as cfgValue from configuration');
+  while ($configuration = tep_db_fetch_array($configuration_query)) {
+    define($configuration['cfgKey'], $configuration['cfgValue']);
+  }
 
 // languages - this should be removed when the proper functions are implemented!
   if (@!$language) {
@@ -195,9 +253,39 @@
       $language = 'english';
     } elseif ($HTTP_GET_VARS['language'] == 'german') {
       $language = 'german';
+    } elseif ($HTTP_GET_VARS['language'] == 'espanol') {
+      $language = 'espanol';
     }
   }
   tep_session_register('language');
-  
+
   $include_file = DIR_LANGUAGES . $language . '.php'; include(DIR_INCLUDES . 'include_once.php');
+
+// define our general functions used application-wide
+  $include_file = DIR_FUNCTIONS . 'general.php'; include(DIR_INCLUDES . 'include_once.php');
+
+// Include the password crypto functions
+ $include_file = DIR_FUNCTIONS . FILENAME_PASSWORD_CRYPT; include(DIR_INCLUDES . 'include_once.php'); 
+
+// Include validation functions (right now only email address)
+ $include_file = DIR_FUNCTIONS . 'validations.php'; include(DIR_INCLUDES . 'include_once.php'); 
+
+// split-page-results
+  $include_file = DIR_CLASSES . 'split_page_results.php'; include(DIR_INCLUDES . 'include_once.php');
+
+// infobox
+  $include_file = DIR_CLASSES . 'boxes.php'; include(DIR_INCLUDES . 'include_once.php');
+
+// calculate category path
+  $cPath = $HTTP_GET_VARS['cPath'];
+  if (strlen($cPath) > 0) {
+    $cPath_array = explode('_', $cPath);
+    if (sizeof($cPath_array) > 1) {
+      $current_category_id = $cPath_array[(sizeof($cPath_array)-1)];
+    } else {
+      $current_category_id = $cPath_array[0];
+    }
+  } else {
+    $current_category_id = 0;
+  }
 ?>

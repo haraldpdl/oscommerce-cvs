@@ -1,7 +1,7 @@
 <?
 /*
-English Text for The Exchange Project Preview Release 1.1
-Last Update: 13/05/2000
+English Text for The Exchange Project Preview Release 2.0
+Last Update: 01/12/2000
 Author(s): Harald Ponce de Leon (hpdl@theexchangeproject.org)
 */
 
@@ -15,12 +15,12 @@ define('DATE_FORMAT_LONG', '%A %d %B, %Y'); // this is used for strftime()
 define('DATE_TIME_FORMAT', DATE_FORMAT_SHORT . ' %H:%M:%S');
 
 // the CURRENCY_* constants will be used to format the currency to the selected locale.. this will be used with the 
-// tep_number_format() function.. although the function is here, it is not in use yet..
+// tep_currency_format() function.. although the function is here, it is not in use yet..
 define('CURRENCY_BEFORE', '$'); // currency character(s) before value
 define('CURRENCY_AFTER', ''); // currency character(s) after value
 define('CURRENCY_DECIMAL', '.'); // currency decimal point character
 define('CURRENCY_THOUSANDS', ','); // currency thousands separator character
-define('CURRENCY_VALUE', 0.9551); // currency value to whats stored in the database(products_price).. this will be set to Euro (not USD)..
+define('CURRENCY_VALUE', 1); // currency value to whats stored in the database(products_price).. this will be set to Euro (not USD)..
 // for example:
 // products_price = 30.00 (in Euro)
 // currency_value = 0.9551 (US to Euro)
@@ -54,12 +54,17 @@ define('DOB_FORMAT_STRING', 'dd/mm/yyyy');
 // categories box text in includes/boxes/categories.php
 define('BOX_HEADING_CATEGORIES', 'Categories');
 
+// manufacturers box text in includes/boxes/manufacturers.php
+define('BOX_HEADING_MANUFACTURERS', 'Manufacturers');
+define('BOX_MANUFACTURERS_SELECT_ONE', 'Select one:');
+
 // whats_new box text in includes/boxes/whats_new.php
 define('BOX_HEADING_WHATS_NEW', 'Whats New?');
 
 // quick_find box text in includes/boxes/quick_find.php
 define('BOX_HEADING_SEARCH', 'Quick Find');
-define('BOX_SEARCH_TEXT', 'Use a single keyword to find what your looking for.');
+define('BOX_SEARCH_TEXT', 'Use keywords to find the product your looking for.');
+define('BOX_SEARCH_ADVANCED_SEARCH', 'Advanced Search');
 
 // add_a_quickie box text in includes/boxes/add_a_quickie.php
 define('BOX_HEADING_ADD_PRODUCT_ID', 'Add a Quickie!');
@@ -79,6 +84,10 @@ define('BOX_SHOPPING_CART_EMPTY', '..is empty!');
 define('BOX_SHOPPING_CART_SUBTOTAL', 'Subtotal:');
 define('BOX_SHOPPING_CART_VIEW_CONTENTS', 'View All Contents');
 
+// best_sellers box text in includes/boxes/best_sellers.php
+define('BOX_HEADING_BESTSELLERS', 'Bestsellers');
+define('BOX_HEADING_BESTSELLERS_IN', 'Bestsellers in<br>&nbsp;&nbsp;');
+
 // checkout procedure text
 define('CHECKOUT_BAR_CART_CONTENTS', 'cart contents');
 define('CHECKOUT_BAR_DELIVERY_ADDRESS', 'delivery address');
@@ -86,12 +95,15 @@ define('CHECKOUT_BAR_PAYMENT_METHOD', 'payment method');
 define('CHECKOUT_BAR_CONFIRMATION', 'confirmation');
 define('CHECKOUT_BAR_FINISHED', 'finished!');
 
+// pull down default text
+define('PULL_DOWN_DEFAULT', 'Please Select');
+
 // javascript messages
 define('JS_ERROR', 'Errors have occured during the process of your form!\nPlease make the following corrections:\n\n');
 
 define('JS_CC_OWNER', '* The owner\'s name of the credit card must be atleast ' . CC_OWNER_MIN_LENGTH . ' characters.\n');
 define('JS_CC_NUMBER', '* The credit card number must be atleast ' . CC_NUMBER_MIN_LENGTH . ' characters.\n');
-define('JS_CC_EXPIRES', '* The credit card expiry date must be atleast ' . CC_EXPIRES_MIN_LENGTH . ' characters.\n');
+define('JS_CC_EXPIRES', '* The credit card expiry date must be atleast ' . CC_EXPIRY_MIN_LENGTH . ' characters.\n');
 
 define('JS_REVIEW_TEXT', '* The \'Review Text\' must have atleast ' . REVIEW_TEXT_MIN_LENGTH . ' characters.\n');
 define('JS_REVIEW_RATING', '* You must rate the product for your review.\n');
@@ -104,7 +116,10 @@ define('JS_EMAIL_ADDRESS', '* The \'E-Mail Address\' entry must have atleast ' .
 define('JS_ADDRESS', '* The \'Street Address\' entry must have atleast ' . ENTRY_STREET_ADDRESS_MIN_LENGTH . ' characters.\n');
 define('JS_POST_CODE', '* The \'Post Code\' entry must have atleast ' . ENTRY_POSTCODE_MIN_LENGTH . ' characters.\n');
 define('JS_CITY', '* The \'City\' entry must have atleast ' . ENTRY_CITY_MIN_LENGTH . ' characters.\n');
-define('JS_COUNTRY', '* The \'Country\' entry must have atleast ' . ENTRY_COUNTRY_MIN_LENGTH . ' characters.\n');
+define('JS_STATE', '* The \'State\' entry is must be selected.\n');
+define('JS_STATE_SELECT', '-- Select Above --');
+define('JS_ZONE', '* The \'State\' entry must be selected from the list for this country.');
+define('JS_COUNTRY', '* The \'Country\' entry must be selected.');
 define('JS_TELEPHONE', '* The \'Telephone Number\' entry must have atleast ' . ENTRY_TELEPHONE_MIN_LENGTH . ' characters.\n');
 define('JS_PASSWORD', '* The \'Password\' amd \'Confirmation\' entries must match amd have atleast ' . ENTRY_PASSWORD_MIN_LENGTH . ' characters.\n');
 
@@ -126,6 +141,7 @@ define('ENTRY_DATE_OF_BIRTH_ERROR', '&nbsp;<small><font color="#FF0000">(eg. 21/
 define('ENTRY_DATE_OF_BIRTH_TEXT', '&nbsp;<small>(eg. 21/05/1970) <font color="#AABBDD">required</font></small>');
 define('ENTRY_EMAIL_ADDRESS', 'E-Mail Address:');
 define('ENTRY_EMAIL_ADDRESS_ERROR', '&nbsp;<small><font color="#FF0000">min ' . ENTRY_EMAIL_ADDRESS_MIN_LENGTH . ' chars</font></small>');
+define('ENTRY_EMAIL_ADDRESS_CHECK_ERROR', '&nbsp;<small><font color="#FF0000">You email address doesn\'t appear to be valid!</font></small>');
 define('ENTRY_EMAIL_ADDRESS_ERROR_EXISTS', '&nbsp;<small><font color="#FF0000">email address already exists!</font></small>');
 define('ENTRY_EMAIL_ADDRESS_TEXT', '&nbsp;<small><font color="#AABBDD">required</font></small>');
 define('ENTRY_STREET_ADDRESS', 'Street Address:');
@@ -144,7 +160,7 @@ define('ENTRY_STATE', 'State:');
 define('ENTRY_STATE_ERROR', '');
 define('ENTRY_STATE_TEXT', '');
 define('ENTRY_COUNTRY', 'Country:');
-define('ENTRY_COUNTRY_ERROR', '&nbsp;<small><font color="#FF0000">min ' . ENTRY_COUNTRY_MIN_LENGTH . ' chars</font></small>');
+define('ENTRY_COUNTRY_ERROR', '');
 define('ENTRY_COUNTRY_TEXT', '&nbsp;<small><font color="#AABBDD">required</font></small>');
 define('ENTRY_TELEPHONE_NUMBER', 'Telephone Number:');
 define('ENTRY_TELEPHONE_NUMBER_ERROR', '&nbsp;<small><font color="#FF0000">min ' . ENTRY_TELEPHONE_MIN_LENGTH . ' chars</font></small>');
@@ -158,4 +174,21 @@ define('ENTRY_PASSWORD_CONFIRMATION_TEXT', '&nbsp;<small><font color="#AABBDD">r
 define('ENTRY_PASSWORD_ERROR', '&nbsp;<small><font color="#FF0000">min ' . ENTRY_PASSWORD_MIN_LENGTH . ' chars</font></small>');
 define('ENTRY_PASSWORD_TEXT', '&nbsp;<small><font color="#AABBDD">required</font></small>');
 define('PASSWORD_HIDDEN', '--HIDDEN--');
+
+// constants for use in tep_prev_next_display function
+define('TEXT_RESULT_PAGE', 'Result Pages:');
+define('TEXT_DISPLAY_NUMBER_OF_PRODUCTS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> products)');
+define('TEXT_DISPLAY_NUMBER_OF_ORDERS', 'Displaying <b>%d</b> to <b>%d</b> (of <b>%d</b> orders)');
+
+define('PREVNEXT_TITLE_FIRST_PAGE', 'First Page');
+define('PREVNEXT_TITLE_PREVIOUS_PAGE', 'Previous Page');
+define('PREVNEXT_TITLE_NEXT_PAGE', 'Next Page');
+define('PREVNEXT_TITLE_LAST_PAGE', 'Last Page');
+define('PREVNEXT_TITLE_PAGE_NO', 'Page %d');
+define('PREVNEXT_TITLE_PREV_SET_OF_NO_PAGE', 'Previous Set of %d Pages');
+define('PREVNEXT_TITLE_NEXT_SET_OF_NO_PAGE', 'Next Set of %d Pages');
+define('PREVNEXT_BUTTON_FIRST', '&lt;&lt;FIRST');
+define('PREVNEXT_BUTTON_PREV', '[&lt;&lt; Prev]');
+define('PREVNEXT_BUTTON_NEXT', '[Next &gt;&gt;]');
+define('PREVNEXT_BUTTON_LAST', 'LAST&gt;&gt;');
 ?>
